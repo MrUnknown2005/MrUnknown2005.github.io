@@ -3,1371 +3,155 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abir — the ink portfolio</title>
-<meta name="description" content="The ink portfolio of Abir — a fountain pen writes it live, and keeps writing as you scroll.">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b2560'/%3E%3Cpath d='M32 11 L43 38 L32 53 L21 38 Z' fill='%23f6f2e9'/%3E%3Ccircle cx='32' cy='36' r='3.2' fill='%231b2560'/%3E%3C/svg%3E">
+<title>Abir — local-first tools</title>
+<meta name="description" content="Abir builds local-first Windows tools and small web dashboards.">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
-<noscript><style>.gch,.c,.fade,.nav{opacity:1 !important;transform:none !important}#pen,.doodle{display:none}#scroll-ink{display:none}</style></noscript>
-<style>
-:root{
-  --paper:#f6f2e9;
-  --ink:#1b2560;
-  --text:#16161a;
-  --muted:#6c675d;
-  --tomato:#ff5a36;
-  --dot:#d8d0bf;
-  --hair:#e2dacb;
-  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
-  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
-  --sans:'Satoshi','Segoe UI',system-ui,-apple-system,sans-serif;
-  --pen-h:150px;
-  --pen-w:calc(var(--pen-h) * 0.14667);
-}
-@media (min-width:700px){:root{--pen-h:190px}}
-@media (min-width:1024px){:root{--pen-h:240px}}
-
-*,*::before,*::after{box-sizing:border-box}
-html{overflow-x:clip;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{
-  margin:0;position:relative;min-height:100vh;
-  background-color:var(--paper);
-  background-image:radial-gradient(var(--dot) 1.1px,transparent 1.4px);
-  background-size:26px 26px;
-  color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;
-  overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
-}
-::selection{background:var(--ink);color:#fff}
-a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:8px}
-.skip{position:absolute;left:-999px;top:8px;z-index:99;background:#111;color:#fff;padding:8px 14px;border-radius:8px;font-size:14px}
-.skip:focus{left:12px}
-
-/* ---------- paper grain ---------- */
-.grain{position:fixed;inset:0;width:100%;height:100%;z-index:30;pointer-events:none;mix-blend-mode:multiply;opacity:.3}
-
-/* ---------- nav ---------- */
-.nav{position:fixed;top:0;left:0;right:0;z-index:12;height:68px;display:flex;align-items:center;
-  opacity:0;transform:translateY(-8px);pointer-events:none;
-  transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1),background .3s ease,box-shadow .3s ease}
-.nav.on{opacity:1;transform:none;pointer-events:auto}
-.nav.scrolled{background:rgba(246,242,233,.8);-webkit-backdrop-filter:blur(10px) saturate(1.15);backdrop-filter:blur(10px) saturate(1.15);box-shadow:0 1px 0 var(--hair)}
-.nav__in{width:min(1240px,100% - 40px);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-.nav__logo{font-family:var(--serif);font-style:italic;font-size:29px;line-height:1;color:var(--text);text-decoration:none;letter-spacing:.005em}
-.nav__links{display:flex;gap:32px}
-.nav__links a{position:relative;text-decoration:none;color:var(--text);font-size:15px;font-weight:500;padding:6px 0}
-.nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2.5px;border-radius:2px;background:var(--ink);transform:scaleX(0);transform-origin:left center;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-.nav__links a:hover::after{transform:scaleX(1)}
-.nav__cta{font-size:14.5px;padding:9px 19px}
-
-/* ---------- pills ---------- */
-.pill{display:inline-flex;align-items:center;gap:8px;padding:12px 24px;border-radius:999px;background:#111114;color:#fff;
-  font-family:var(--sans);font-weight:500;font-size:15.5px;line-height:1.2;text-decoration:none;border:1.5px solid #111114;
-  transition:background .25s ease,border-color .25s ease,color .25s ease,transform .25s ease;cursor:pointer;white-space:nowrap}
-.pill:hover{background:var(--ink);border-color:var(--ink)}
-.pill:active{transform:scale(.98)}
-.pill--ghost{background:transparent;color:var(--text);border-color:#16161a}
-.pill--ghost:hover{background:#16161a;border-color:#16161a;color:#fff}
-.pill--big{font-size:19px;padding:17px 32px}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  text-align:center;padding:96px 24px 120px;overflow:hidden}
-.doodle{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;touch-action:none}
-.doodle.draw{pointer-events:auto;cursor:crosshair}
-.hero__in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;width:100%;pointer-events:none}
-.hero__cta a{pointer-events:auto}
-.word{display:inline-block;white-space:nowrap}
-.hero__hi{font-family:var(--hand);font-weight:600;font-size:clamp(30px,3.4vw,38px);line-height:1.15;color:var(--ink);
-  margin:0 0 2px;transform:rotate(-2deg);letter-spacing:.01em;min-height:1.2em}
-.gch{opacity:0}
-.gch.on{opacity:1}
-.hero__word{width:min(880px,92vw);aspect-ratio:760/300;margin:0 auto 6px;position:relative}
-.hero__word canvas{display:block;width:100%;height:100%}
-.hero__headline{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.6vw,50px);line-height:1.08;letter-spacing:-.012em;
-  max-width:760px;margin:0 auto 16px;text-wrap:balance}
-.hero__headline em{font-style:italic}
-.hero__sub{font-size:17px;line-height:1.65;color:var(--muted);max-width:600px;margin:0 auto 30px;text-wrap:pretty}
-.hero__cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.hero__hint{position:absolute;left:0;right:0;bottom:26px;z-index:2;margin:0;text-align:center;pointer-events:none;
-  font-family:var(--hand);font-weight:500;font-size:21px;color:var(--muted)}
-.fade{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.fade.in{opacity:1;transform:none}
-
-/* ink bottle */
-.bottle{position:absolute;right:clamp(18px,5vw,72px);bottom:30px;z-index:3;display:flex;align-items:flex-end;gap:2px;
-  background:none;border:0;padding:6px;cursor:pointer;color:var(--ink);transform-origin:50% 90%;
-  filter:drop-shadow(0 10px 12px rgba(22,22,26,.18));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
-.bottle:hover{transform:translateY(-4px) rotate(-3deg)}
-.bottle svg{width:88px;height:auto;display:block;transform:rotate(-6deg);overflow:visible}
-.bottle__note{font-family:var(--hand);font-weight:600;font-size:21px;color:var(--muted);transform:rotate(-8deg) translateY(-34px);white-space:nowrap;pointer-events:none}
-.bottle.wobble{animation:bottleWobble .75s cubic-bezier(.3,.7,.3,1)}
-@keyframes bottleWobble{0%{transform:rotate(0)}18%{transform:rotate(-11deg) translateY(-6px)}38%{transform:rotate(8deg)}58%{transform:rotate(-5deg)}78%{transform:rotate(3deg)}100%{transform:rotate(0)}}
-.ink-fly{position:absolute;right:44px;bottom:74px;width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:0;pointer-events:none}
-.bottle.dip .ink-fly{animation:inkFly .7s ease-out}
-@keyframes inkFly{0%{opacity:1;transform:translate(0,0) scale(.7)}100%{opacity:0;transform:translate(-26px,18px) scale(1.5)}}
-
-/* ---------- shared section bits ---------- */
-.sec{position:relative;padding:clamp(94px,8vw,128px) 0}
-.wrap{width:min(1120px,100% - 48px);margin:0 auto;position:relative}
-.kicker{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.17em;text-transform:uppercase;color:var(--muted)}
-.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:var(--tomato);flex:none}
-.h-hand{font-family:var(--hand);font-weight:600;font-size:clamp(40px,4.6vw,56px);line-height:1.05;color:var(--ink);
-  margin:0 0 30px;transform:rotate(-1.4deg);transform-origin:left 70%;min-height:1.1em;letter-spacing:.005em}
-.h-hand .c{opacity:0}
-.h-hand .c.on{opacity:1}
-
-/* ---------- about ---------- */
-.about__head{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.5vw,46px);line-height:1.12;letter-spacing:-.01em;max-width:780px;margin:0 0 34px;text-wrap:balance}
-.about__grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:start}
-.about__copy p{margin:0 0 16px;font-size:17.5px;line-height:1.72;color:#34333a;max-width:60ch}
-.about__copy p:first-child{font-size:19px;color:var(--text)}
-.skills{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0}
-.skills li{padding:8px 17px;border-radius:999px;border:1.5px solid #16161a;font-size:14.5px;font-weight:500;line-height:1.3;
-  background:transparent;transition:background .25s ease,color .25s ease,transform .25s ease}
-.skills li:nth-child(3n+2){border-color:var(--ink);color:var(--ink)}
-.skills li:hover{background:#16161a;color:#fff;transform:translateY(-2px)}
-
-/* ---------- process ---------- */
-.steps{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
-.step{display:grid;grid-template-columns:132px minmax(0,1fr) 64px;align-items:center;gap:30px;padding:22px 0}
-.step__num{flex:none}
-.step__num span{display:inline-block;font-family:var(--serif);font-size:64px;line-height:1;color:var(--text);padding:10px 12px;letter-spacing:-.01em}
-.step__title{font-family:var(--hand);font-weight:600;font-size:33px;line-height:1.1;color:var(--ink);margin:0 0 4px;transform:rotate(-1deg);transform-origin:left 70%;min-height:1.1em}
-.step__title .c{opacity:0}
-.step__title .c.on{opacity:1}
-.step__line{margin:0;color:var(--muted);font-size:16.5px;line-height:1.62;max-width:54ch}
-.step__icon{width:56px;height:56px;justify-self:end}
-
-/* ---------- work ---------- */
-.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px 44px;margin-top:10px}
-.card{display:flex;flex-direction:column;min-width:0}
-.card--featured{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:48px;align-items:center}
-.card__thumb{display:block;border-radius:16px;overflow:hidden;border:1px solid #ded5c4;background:#efe9dc;
-  box-shadow:0 22px 44px -30px rgba(22,22,26,.42);text-decoration:none}
-.card__thumb img{display:block;width:100%;height:auto;aspect-ratio:960/600;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
-.card:hover .card__thumb img{transform:scale(1.035)}
-.card__body{padding-top:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.card--featured .card__body{padding-top:0}
-.card__head{display:flex;align-items:center;gap:12px}
-.tick{width:36px;height:36px;flex:none}
-.card__name{font-family:var(--hand);font-weight:600;font-size:35px;line-height:1.05;color:var(--ink);margin:0;transform:rotate(-1.1deg);transform-origin:left 70%;min-height:1.1em}
-.card__name .c{opacity:0}
-.card__name .c.on{opacity:1}
-.card__line{margin:0;color:var(--muted);font-size:16.5px;line-height:1.62;max-width:54ch}
-.card__meta{display:flex;align-items:center;gap:14px;margin-top:8px;font-size:12.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--muted)}
-.card__meta a{color:var(--text);text-decoration:none;display:inline-flex;align-items:center;gap:6px;border-bottom:1.5px solid transparent;transition:border-color .25s,color .25s;padding-bottom:1px}
-.card__meta a:hover{border-color:var(--ink);color:var(--ink)}
-.card__num{font-family:var(--serif);font-style:italic;font-size:17px;letter-spacing:0;text-transform:none;font-weight:400;color:var(--muted)}
-.card__demo{display:inline-block;padding:2px 9px;border-radius:6px;background:var(--tomato);color:#fff;font-size:10.5px;letter-spacing:.14em}
-
-/* ---------- contact ---------- */
-.contact{padding-bottom:clamp(136px,12vw,190px)}
-.contact__text{margin:0 0 30px;font-size:18px;line-height:1.65;color:var(--muted);max-width:48ch}
-.contact__row{display:flex;align-items:center;gap:40px;flex-wrap:wrap}
-.heart-slot{width:74px;height:64px;flex:none}
-.contact__alt{margin:26px 0 0;font-size:15px;color:var(--muted)}
-.contact__alt a{color:var(--text);text-decoration:none;border-bottom:1.5px solid var(--ink);padding-bottom:1px}
-.contact__alt a:hover{color:var(--ink)}
-
-/* ---------- footer ---------- */
-.footer{border-top:1px solid var(--hair);padding:30px 0 40px}
-.footer__in{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.footer__brand{font-family:var(--serif);font-style:italic;font-size:21px;color:var(--text);margin:0}
-.footer__brand span{font-family:var(--sans);font-style:normal;font-size:14px;color:var(--muted);margin-left:6px}
-.footer__meta{margin:0}
-.footer__meta a{color:var(--text);text-decoration:none;border-bottom:1.5px solid transparent}
-.footer__meta a:hover{border-color:var(--ink);color:var(--ink)}
-
-/* ---------- ink + pen layers ---------- */
-#scroll-ink{position:absolute;top:0;left:0;width:100%;height:100%;z-index:5;pointer-events:none;overflow:visible;color:var(--ink)}
-#scroll-ink path{fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
-#scroll-ink .rail{stroke-width:2.1;stroke-opacity:.85}
-#pen{position:absolute;top:0;left:0;width:0;height:0;z-index:8;pointer-events:none;will-change:transform}
-#pen-tilt{position:absolute;top:0;left:0;width:0;height:0}
-#pen-svg{position:absolute;left:calc(var(--pen-w) / -2);top:calc(var(--pen-h) * -1);width:var(--pen-w);height:var(--pen-h);
-  transform-origin:50% 100%;transform:rotate(32deg);overflow:visible;display:block;will-change:transform,filter}
-body:not(.ready) #pen{opacity:0}
-#pen{opacity:1;transition:opacity .4s ease}
-
-/* ---------- responsive ---------- */
-@media (max-width:900px){
-  .nav__links{display:none}
-  .about__grid{grid-template-columns:1fr;gap:30px}
-  .cards{grid-template-columns:1fr;gap:48px}
-  .card--featured{grid-template-columns:1fr;gap:0}
-  .card--featured .card__body{padding-top:18px}
-  .step{grid-template-columns:96px minmax(0,1fr) 54px;gap:18px;padding:16px 0}
-  .step__num span{font-size:48px;padding:8px 8px}
-  .step__icon{width:48px;height:48px}
-}
-@media (max-width:600px){
-  .sec{padding:78px 0}
-  .contact{padding-bottom:112px}
-  .hero{padding:92px 18px 118px}
-  .hero__sub{font-size:16px}
-  .bottle{right:10px;bottom:14px}
-  .bottle svg{width:62px}
-  .bottle__note{font-size:17px;transform:rotate(-8deg) translateY(-24px)}
-  .hero__hint{bottom:22px;font-size:19px;padding:0 74px 0 18px;text-align:left}
-  .step{grid-template-columns:76px minmax(0,1fr) 40px;gap:12px}
-  .step__num span{font-size:40px;padding:6px 4px}
-  .step__icon{width:40px;height:40px}
-  .contact__row{gap:32px}
-  .pill--big{font-size:15.5px;padding:14px 22px}
-  .heart-slot{width:58px;height:52px}
-}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .fade,.nav{transition:none}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
-<body id="top">
+<body>
 <a class="skip" href="#work">Skip to work</a>
 
-<svg class="grain" aria-hidden="true" focusable="false">
-  <filter id="grainF" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.36  0 0 0 0 0.33  0 0 0 0 0.28  0.6 0 0 0 0.5"/>
-  </filter>
-  <rect width="100%" height="100%" filter="url(#grainF)"/>
-</svg>
+<div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
 
-<header class="nav" id="nav">
-  <div class="nav__in">
-    <a class="nav__logo" href="#top" aria-label="Abir — back to top">Abir</a>
-    <nav class="nav__links" aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#process">Process</a>
-      <a href="#work">Work</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="pill nav__cta" href="#contact">Let's talk ↗</a>
-  </div>
+<header class="masthead">
+  <a class="masthead__mark" href="#top">Abir</a>
+  <nav class="masthead__nav" aria-label="Sections">
+    <a href="#work" data-magnetic>Work</a>
+    <a href="#about" data-magnetic>About</a>
+    <a href="#contact" data-magnetic>Contact</a>
+  </nav>
+  <a class="masthead__handle" href="https://github.com/MrUnknown2005" data-magnetic>@MrUnknown2005</a>
 </header>
 
-<svg id="scroll-ink" aria-hidden="true" focusable="false"></svg>
-
-<div id="pen" aria-hidden="true">
-  <div id="pen-tilt">
-    <svg id="pen-svg" viewBox="0 0 44 300" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="pgBarrel" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#04061a"/>
-          <stop offset=".16" stop-color="#131c52"/>
-          <stop offset=".34" stop-color="#5b6bd0"/>
-          <stop offset=".46" stop-color="#1c2768"/>
-          <stop offset=".78" stop-color="#0a1038"/>
-          <stop offset="1" stop-color="#03051a"/>
-        </linearGradient>
-        <linearGradient id="pgGrip" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#05071c"/>
-          <stop offset=".3" stop-color="#2a3480"/>
-          <stop offset=".5" stop-color="#101846"/>
-          <stop offset="1" stop-color="#04061a"/>
-        </linearGradient>
-        <linearGradient id="pgGold" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#6e4f10"/>
-          <stop offset=".28" stop-color="#f1cd76"/>
-          <stop offset=".5" stop-color="#b8862a"/>
-          <stop offset=".72" stop-color="#ffe7a3"/>
-          <stop offset="1" stop-color="#7a5a14"/>
-        </linearGradient>
-        <linearGradient id="pgSteel" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="#5f656e"/>
-          <stop offset=".3" stop-color="#f6f8fa"/>
-          <stop offset=".55" stop-color="#b4bac2"/>
-          <stop offset=".8" stop-color="#eef0f3"/>
-          <stop offset="1" stop-color="#646a73"/>
-        </linearGradient>
-        <linearGradient id="pgNib" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#aeb4bd"/>
-          <stop offset=".3" stop-color="#ffffff"/>
-          <stop offset=".65" stop-color="#c9ced5"/>
-          <stop offset="1" stop-color="#eff1f4"/>
-        </linearGradient>
-      </defs>
-      <!-- barrel -->
-      <path d="M8 30 C8 12 14 4 22 4 C30 4 36 12 36 30 L36 150 L8 150 Z" fill="url(#pgBarrel)"/>
-      <path d="M15.4 18 C15.7 12.5 17 9 18.6 8.4 L18.6 146 L15.4 146 Z" fill="#fff" opacity=".13"/>
-      <!-- gold clip with ball end -->
-      <path d="M29 22 Q29 14 32 14 Q35 14 35 22 L35 112 Q35 117 32 117 Q29 117 29 112 Z" fill="url(#pgGold)"/>
-      <circle cx="32" cy="119.5" r="3.8" fill="url(#pgGold)"/>
-      <circle cx="31" cy="118.5" r="1.1" fill="#fff6d6" opacity=".85"/>
-      <!-- gold ring -->
-      <rect x="7" y="148" width="30" height="8" rx="2.6" fill="url(#pgGold)"/>
-      <!-- grip -->
-      <path d="M8 156 L36 156 C35 176 33.5 192 31 212 L13 212 C10.5 192 9 176 8 156 Z" fill="url(#pgGrip)"/>
-      <path d="M15.6 158 C15.4 176 15.8 194 17.2 210 L16 210 C14.8 194 14.4 176 14.6 158 Z" fill="#fff" opacity=".12"/>
-      <!-- nib collar -->
-      <rect x="12.3" y="210" width="19.4" height="6.5" rx="2" fill="url(#pgSteel)"/>
-      <!-- nib -->
-      <path d="M12.5 216 C13 241 18 270 22 300 C26 270 31 241 31.5 216 Z" fill="url(#pgNib)" stroke="#3d424b" stroke-width=".55" stroke-opacity=".65"/>
-      <path d="M16.6 219.5 C17.6 241 19.2 263 21.2 286" stroke="#fff" stroke-width="1" opacity=".6" fill="none" stroke-linecap="round"/>
-      <path d="M18.6 228 Q15.6 250 19.4 271" stroke="#7b818c" stroke-width=".55" opacity=".65" fill="none"/>
-      <path d="M25.4 228 Q28.4 250 24.6 271" stroke="#7b818c" stroke-width="1" opacity=".5" fill="none"/>
-      <line x1="22" y1="236" x2="22" y2="299.2" stroke="#1a1e2a" stroke-width="1.05" stroke-linecap="round"/>
-      <circle cx="22" cy="234.5" r="2.5" fill="#12172a"/>
-    </svg>
-  </div>
-</div>
-
-<main>
+<main id="top">
   <section class="hero" id="hero">
-    <canvas class="doodle" id="doodle" aria-hidden="true"></canvas>
-    <div class="hero__in">
-      <p class="hero__hi" id="greeting"></p>
-      <div class="hero__word"><canvas id="hero-canvas" aria-label="portfolio" role="img"></canvas></div>
-      <h1 class="hero__headline fade" id="hero-headline"></h1>
-      <p class="hero__sub fade" id="hero-sub"></p>
-      <div class="hero__cta fade" id="hero-cta">
-        <a class="pill" href="#work">See my work</a>
-        <a class="pill pill--ghost" href="#contact">Let's talk ↗</a>
-      </div>
-    </div>
-    <p class="hero__hint fade" id="hero-hint">psst… draw anywhere up here, then scroll. the pen keeps going ✎</p>
-    <button class="bottle fade" id="bottle" type="button" aria-label="Dip the pen in another ink colour" title="Dip the pen in another ink colour">
-      <svg viewBox="0 0 120 112" aria-hidden="true">
-        <defs>
-          <linearGradient id="bgGlass" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
-            <stop offset=".45" stop-color="#dfe6ef" stop-opacity=".55"/>
-            <stop offset="1" stop-color="#b3bfd0" stop-opacity=".72"/>
-          </linearGradient>
-        </defs>
-        <path d="M40 14 L80 14 L86 30 L34 30 Z" fill="url(#bgGlass)" stroke="#8f9bb0" stroke-width="1.5" stroke-opacity=".6"/>
-        <path d="M22 38 C22 30 28 28 35 28 L85 28 C92 28 98 30 98 38 L102 92 C102 102 94 106 84 106 L36 106 C26 106 18 102 18 92 Z" fill="url(#bgGlass)" stroke="#8f9bb0" stroke-width="1.5" stroke-opacity=".65"/>
-        <path d="M23 62 C40 56 58 66 78 60 C86 58 94 59 100 62 L101 92 C101 100 94 104 84 104 L36 104 C26 104 19 100 19 92 Z" fill="var(--ink)"/>
-        <path d="M27 63 C42 58.5 58 67 76 61.5 C85 59 94 60 98 63" stroke="#fff" stroke-opacity=".38" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-        <ellipse cx="60" cy="14.5" rx="21" ry="6" fill="#cdd6e2" stroke="#8f9bb0" stroke-width="1.5" stroke-opacity=".7"/>
-        <ellipse cx="60" cy="15.4" rx="15.5" ry="3.9" fill="var(--ink)"/>
-        <path d="M30.5 42 C28.5 56 28.5 72 30.5 88" stroke="#fff" stroke-opacity=".75" stroke-width="3" stroke-linecap="round" fill="none"/>
-        <path d="M94 22 q3.4 6 0 8.4 q-3.4 -2.4 0 -8.4" fill="var(--ink)"/>
-      </svg>
-      <span class="bottle__note">dip me</span>
-      <span class="ink-fly" aria-hidden="true"></span>
-    </button>
+    <p class="eyebrow reveal" style="--d:0">Portfolio — five projects</p>
+    <h1 class="hero__title">
+      <span class="line"><span style="--d:1">Software that</span></span>
+      <span class="line"><span style="--d:2">runs on your</span></span>
+      <span class="line"><span style="--d:3">machine.</span></span>
+    </h1>
+    <p class="hero__lede reveal" style="--d:4">
+      Local-first Windows tools and small web dashboards, built by Abir.
+      A 3D home designer, a PC assistant you can talk to, and the dashboards in between.
+    </p>
+    <a class="hero__cue reveal" style="--d:5" href="#work" data-magnetic>
+      <span>Selected work</span>
+      <span class="hero__cue-line" aria-hidden="true"></span>
+    </a>
   </section>
 
-  <section class="sec about" id="about">
-    <div class="wrap">
-      <p class="kicker">About</p>
-      <h2 class="h-hand" id="h-about">about me</h2>
-      <h3 class="about__head" id="about-head"></h3>
-      <div class="about__grid">
-        <div class="about__copy" id="about-copy"></div>
-        <div>
-          <ul class="skills" id="skills" aria-label="Skills"></ul>
-        </div>
-      </div>
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee__track">
+      <span>TypeScript</span><span>·</span><span>Python</span><span>·</span><span>JavaScript</span><span>·</span><span>Supabase</span><span>·</span><span>Capacitor</span><span>·</span><span>React</span><span>·</span><span>HTML</span><span>·</span><span>Vite</span><span>·</span>
+      <span>TypeScript</span><span>·</span><span>Python</span><span>·</span><span>JavaScript</span><span>·</span><span>Supabase</span><span>·</span><span>Capacitor</span><span>·</span><span>React</span><span>·</span><span>HTML</span><span>·</span><span>Vite</span><span>·</span>
     </div>
+  </div>
+
+  <section class="work" id="work">
+    <h2 class="eyebrow reveal">Selected work</h2>
+    <ol class="projects">
+      <li class="project reveal" style="--d:0">
+        <a class="project__link" href="https://github.com/MrUnknown2005/3D-project" >
+          <span class="project__fill" aria-hidden="true"></span>
+          <span class="project__index">01</span>
+          <span class="project__body">
+            <span class="project__title">Habitat Studio</span>
+            <span class="project__desc">A local 3D home designer for Windows. Draw a floor plan, furnish it, and edit any wall, floor or piece on its own.</span>
+          </span>
+          <span class="project__meta">
+            <span class="project__lang">TypeScript</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </li>
+      <li class="project reveal" style="--d:1">
+        <a class="project__link" href="https://github.com/MrUnknown2005/PY-CODES" >
+          <span class="project__fill" aria-hidden="true"></span>
+          <span class="project__index">02</span>
+          <span class="project__body">
+            <span class="project__title">Milena</span>
+            <span class="project__desc">A PC assistant you talk to, by voice or text. It opens apps, moves files, drives the mouse and reports system status.</span>
+          </span>
+          <span class="project__meta">
+            <span class="project__lang">Python</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </li>
+      <li class="project reveal" style="--d:2">
+        <a class="project__link" href="https://github.com/MrUnknown2005/UU-MLC-Nexus" >
+          <span class="project__fill" aria-hidden="true"></span>
+          <span class="project__index">03</span>
+          <span class="project__body">
+            <span class="project__title">UU-MLC Nexus</span>
+            <span class="project__desc">Membership, points and task management for a club committee, with Supabase authentication and a guest view.</span>
+          </span>
+          <span class="project__meta">
+            <span class="project__lang">JavaScript</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </li>
+      <li class="project reveal" style="--d:3">
+        <a class="project__link" href="https://github.com/MrUnknown2005/Central-Hub" >
+          <span class="project__fill" aria-hidden="true"></span>
+          <span class="project__index">04</span>
+          <span class="project__body">
+            <span class="project__title">Central Hub</span>
+            <span class="project__desc">A project tracker for the web and Android. Supabase for data, Capacitor for the build.</span>
+          </span>
+          <span class="project__meta">
+            <span class="project__lang">TypeScript</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </li>
+      <li class="project reveal" style="--d:4">
+        <a class="project__link" href="https://github.com/MrUnknown2005/Bashai" >
+          <span class="project__fill" aria-hidden="true"></span>
+          <span class="project__index">05</span>
+          <span class="project__body">
+            <span class="project__title">Bashai</span>
+            <span class="project__desc">A property listings site in plain HTML, CSS and JavaScript — search, detail pages and a dashboard.</span>
+          </span>
+          <span class="project__meta">
+            <span class="project__lang">HTML</span>
+            <span class="project__arrow" aria-hidden="true">↗</span>
+          </span>
+        </a>
+      </li>
+    </ol>
   </section>
 
-  <section class="sec process" id="process">
-    <div class="wrap">
-      <p class="kicker">Process</p>
-      <h2 class="h-hand" id="h-process">how i work</h2>
-      <ol class="steps" id="steps"></ol>
-    </div>
-  </section>
-
-  <section class="sec work" id="work">
-    <div class="wrap">
-      <p class="kicker">Work</p>
-      <h2 class="h-hand" id="h-work">selected work</h2>
-      <div class="cards" id="cards"></div>
-    </div>
-  </section>
-
-  <section class="sec contact" id="contact">
-    <div class="wrap">
-      <p class="kicker">Contact</p>
-      <h2 class="h-hand" id="h-contact">say hello</h2>
-      <p class="contact__text">Got an idea, a project, or just want to say hi? My inbox is always open.</p>
-      <div class="contact__row">
-        <a class="pill pill--big" id="contact-btn" href="#"><span id="contact-email"></span><span aria-hidden="true">↗</span></a>
-        <div class="heart-slot" id="heart" aria-hidden="true"></div>
-      </div>
-      <p class="contact__alt" id="contact-alt"></p>
+  <section class="about" id="about">
+    <h2 class="eyebrow reveal">About</h2>
+    <div class="about__grid">
+      <p class="about__lead reveal">
+        The work I care most about runs locally — a 3D home designer, a PC assistant
+        you can talk to, and the small dashboards around them.
+      </p>
+      <p class="about__body reveal">
+        TypeScript and Python mostly, with enough CSS to get out of the way. I like
+        software that opens instantly, works offline where it can, and doesn't ask
+        you to sign up before it will do anything.
+      </p>
     </div>
   </section>
 </main>
 
-<footer class="footer">
-  <div class="wrap footer__in">
-    <p class="footer__brand">Abir <span>— local-first tools &amp; web things</span></p>
-    <p class="footer__meta">© <span id="year">2026</span> · Bangladesh · <a id="foot-link" href="#" target="_blank" rel="noopener">GitHub ↗</a></p>
-  </div>
+<footer class="footer" id="contact">
+  <p class="eyebrow reveal">Contact</p>
+  <a class="footer__mail" href="https://github.com/MrUnknown2005" data-magnetic>
+    <span>github.com/</span><span class="footer__mail-tail">MrUnknown2005</span>
+  </a>
+  <p class="footer__note reveal">Abir · Bangladesh · <span data-year>2026</span></p>
 </footer>
 
-<script>
-(() => {
-'use strict';
-
-/* =====================================================================
-   MY DETAILS — everything about me lives here. Edit and reload.
-   ===================================================================== */
-const ME = {
-  name: 'abir',                                   // the pen writes "hi, i'm abir"
-  role: 'vibe coder',
-  headline: { pre: 'I make websites you want to ', em: 'touch', post: '.' },   // italic word in <em>
-  subline: 'Vibe coder with a curious mind. Local-first Windows tools and small web dashboards that convert, and feel a little bit like play.',
-  aboutHeading: 'Part designer, part builder, fully caffeinated.',
-  about: [
-    'I’m Abir — a vibe coder from Bangladesh who likes software that opens instantly, works offline where it can, and never asks you to sign up before it will do anything.',
-    'Mostly TypeScript and Python, with enough CSS to get out of the way. The work I care about most runs on your own machine: a 3D home designer, a PC assistant you can talk to, and the small dashboards in between.'
-  ],
-  email: 'abir2005.016@gmail.com',                // PLACEHOLDER-SWAP: replace with your public email
-  instagram: '@MrUnknown2005',
-  link: 'https://github.com/MrUnknown2005'
-};
-
-const SKILLS = [
-  'UI/UX design', 'Local-first tools', 'Web dashboards', 'Landing pages',
-  'Vibe coding', 'Interactive websites', 'Python & TypeScript'
-];
-
-const STEPS = [                                   // 4 steps — icon is one of: talk, sketch, build, launch
-  { title: 'Talk',   icon: 'talk',   line: 'We start with a proper conversation — what you want, who it’s for, and what “done” looks like.' },
-  { title: 'Sketch', icon: 'sketch', line: 'Quick wireframes and a first feel for the layout, so we can argue about something real.' },
-  { title: 'Build',  icon: 'build',  line: 'Plain, fast code — local-first where it makes sense, tested in the browser as it grows.' },
-  { title: 'Launch', icon: 'launch', line: 'Ship it, measure it, and keep tuning the details that make it feel like play.' }
-];
-
-const WORK = [                                    // first one is the big featured card
-  { id: 'habitat',     name: 'Habitat Studio', link: 'https://github.com/MrUnknown2005/3D-project',  line: 'A local 3D home designer for Windows — draw a floor plan, furnish it, and edit every wall, floor and piece on its own.', image: 'assets/work/habitat.svg',     demo: false },
-  { id: 'milena',      name: 'Milena',         link: 'https://github.com/MrUnknown2005/PY-CODES',    line: 'A PC assistant you talk to, by voice or text.', image: 'assets/work/milena.svg',      demo: false },
-  { id: 'nexus',       name: 'UU-MLC Nexus',   link: 'https://github.com/MrUnknown2005/UU-MLC-Nexus', line: 'Membership, points and tasks for a club committee.', image: 'assets/work/nexus.svg',     demo: false },
-  { id: 'central-hub', name: 'Central Hub',    link: 'https://github.com/MrUnknown2005/Central-Hub',  line: 'A project tracker for the web and Android, built on Supabase.', image: 'assets/work/central-hub.svg', demo: false },
-  { id: 'bashai',      name: 'Bashai',         link: 'https://github.com/MrUnknown2005/Bashai',       line: 'A property listings site in plain HTML, CSS and JavaScript.', image: 'assets/work/bashai.svg',      demo: false }
-];
-
-/* The inks you dip through (click the bottle in the hero). */
-const INKS = [
-  { name: 'blue-black', ink: '#1b2560' },
-  { name: 'tomato',     ink: '#c8401f' },
-  { name: 'forest',     ink: '#1d5a3c' },
-  { name: 'violet',     ink: '#5a2e86' }
-];
-
-/* =====================================================================
-   setup
-   ===================================================================== */
-let inkIndex = 0;
-let INK = INKS[inkIndex].ink;
-const $ = id => document.getElementById(id);
-const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-const FINE = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-const DPR = Math.min(2, window.devicePixelRatio || 1);
-
-const clamp01 = v => v < 0 ? 0 : v > 1 ? 1 : v;
-const easeInOut = u => u < .5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
-const fmt = v => Math.round(v * 100) / 100;
-const r1 = v => Math.round(v * 10) / 10;
-const SVGNS = 'http://www.w3.org/2000/svg';
-
-/* =====================================================================
-   render the content from the constants above
-   ===================================================================== */
-function splitWords(el, cls) {
-  const text = el.textContent.replace(/\s+/g, ' ').trim();
-  el.textContent = '';
-  el.setAttribute('aria-label', text);
-  const chars = [];
-  text.split(' ').forEach((w, wi, arr) => {
-    const wordEl = document.createElement('span');
-    wordEl.className = 'word';
-    wordEl.setAttribute('aria-hidden', 'true');
-    for (const ch of w) {
-      const s = document.createElement('span');
-      s.className = cls; s.textContent = ch;
-      wordEl.appendChild(s); chars.push(s);
-    }
-    el.appendChild(wordEl);
-    if (wi < arr.length - 1) el.appendChild(document.createTextNode(' '));
-  });
-  return chars;
-}
-
-const CHAR_MAP = new WeakMap();
-function handEl(el) {                       // split a handwritten element into chars, remember them
-  const chars = splitWords(el, 'c');
-  CHAR_MAP.set(el, chars);
-  return chars;
-}
-
-let greetChars = [];
-function render() {
-  // hero
-  const g = $('greeting');
-  g.textContent = 'hi, i\u2019m ' + ME.name;
-  greetChars = splitWords(g, 'gch');
-  $('hero-headline').innerHTML = escapeHtml(ME.headline.pre) + '<em>' + escapeHtml(ME.headline.em) + '</em>' + escapeHtml(ME.headline.post);
-  $('hero-sub').textContent = ME.subline;
-  // about
-  handEl($('h-about'));
-  $('about-head').textContent = ME.aboutHeading;
-  $('about-copy').innerHTML = ME.about.map(p => '<p>' + escapeHtml(p) + '</p>').join('');
-  $('skills').innerHTML = SKILLS.map(s => '<li>' + escapeHtml(s) + '</li>').join('');
-  // process
-  handEl($('h-process'));
-  $('steps').innerHTML = STEPS.map((s, i) =>
-    '<li class="step">' +
-      '<div class="step__num"><span>' + String(i + 1).padStart(2, '0') + '</span></div>' +
-      '<div><h3 class="step__title">' + escapeHtml(s.title) + '</h3><p class="step__line">' + escapeHtml(s.line) + '</p></div>' +
-      '<svg class="step__icon" viewBox="0 0 56 56" aria-hidden="true"></svg>' +
-    '</li>').join('');
-  document.querySelectorAll('#steps .step__title').forEach(handEl);
-  // work
-  handEl($('h-work'));
-  $('cards').innerHTML = WORK.map((w, i) => {
-    const num = String(i + 1).padStart(2, '0');
-    const link = w.link && w.link !== 'none' ? w.link : '#';   // PLACEHOLDER: no link given
-    const thumb = '<a class="card__thumb" href="' + attr(link) + '"' + (w.link && w.link !== 'none' ? ' target="_blank" rel="noopener"' : '') + '><img src="' + attr(w.image) + '" alt="' + attr(w.name) + ' — thumbnail" width="960" height="600"' + (i === 0 ? '' : ' loading="lazy"') + '></a>';
-    const body = '<div class="card__body">' +
-        '<div class="card__head"><svg class="tick" viewBox="0 0 36 36" aria-hidden="true"></svg><h3 class="card__name">' + escapeHtml(w.name) + '</h3></div>' +
-        '<p class="card__line">' + escapeHtml(w.line) + '</p>' +
-        '<div class="card__meta"><span class="card__num">' + num + '</span>' +
-          (w.link && w.link !== 'none' ? '<a href="' + attr(w.link) + '" target="_blank" rel="noopener">Visit ↗</a>' : '') +
-          (w.demo ? '<span class="card__demo">DEMO</span>' : '') +
-        '</div>' +
-      '</div>';
-    return '<article class="card' + (i === 0 ? ' card--featured' : '') + '">' + thumb + body + '</article>';
-  }).join('');
-  document.querySelectorAll('#cards .card__name').forEach(handEl);
-  // contact
-  handEl($('h-contact'));
-  const btn = $('contact-btn');
-  btn.href = 'mailto:' + ME.email;
-  $('contact-email').textContent = ME.email;
-  $('contact-alt').innerHTML = 'or find me on GitHub — <a href="' + attr(ME.link) + '" target="_blank" rel="noopener">' + escapeHtml(ME.instagram) + ' ↗</a>';
-  $('foot-link').href = ME.link;
-  $('year').textContent = String(new Date().getFullYear());
-  if (window.matchMedia('(pointer: coarse)').matches) $('hero-hint').textContent = 'scroll down. the pen keeps writing ✎';
-}
-function escapeHtml(s) { return String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
-function attr(s) { return escapeHtml(s); }
-
-/* =====================================================================
-   the handwriting: strokes for "portfolio" (760 × 300 box)
-   ===================================================================== */
-const PTS = {
-  main: [[14,212],[40,190],[62,140],[72,116],[69,170],[64,232],[59,284],[66,236],[71,176],[76,146],[96,122],[122,119],[137,142],[131,176],[107,197],[80,192],[98,202],[130,200],[160,178],[180,126],[160,121],[148,150],[154,189],[178,203],[202,189],[208,152],[196,124],[181,122],[195,131],[222,124],[240,106],[246,126],[263,117],[268,146],[266,200],[284,196],[302,166],[316,96],[322,44],[316,108],[313,170],[319,198],[340,202],[358,182],[376,128],[394,62],[392,38],[378,42],[371,84],[369,152],[366,222],[360,282],[374,270],[381,236],[386,206],[404,199],[426,182],[446,124],[426,122],[414,150],[419,189],[442,203],[465,189],[470,152],[459,124],[445,122],[459,131],[486,124],[506,96],[526,56],[528,36],[515,36],[505,66],[502,126],[502,182],[510,200],[530,200],[548,180],[560,148],[566,120],[564,162],[566,196],[584,203],[604,186],[622,124],[602,121],[590,150],[595,189],[618,203],[641,189],[646,152],[635,124],[626,122],[636,130],[668,124],[700,112]],
-  cross:  [[296,96],[318,92],[343,90]],
-  dot:    [[563,85],[566,90],[569,95]],
-  swoosh: [[700,112],[726,140],[724,180],[706,224],[640,248],[480,258],[300,256],[150,250],[70,244]]
-};
-
-function sampleCR(pts, step) {
-  const out = [], n = pts.length;
-  for (let i = 0; i < n - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(n - 1, i + 2)];
-    const d = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
-    const steps = Math.max(1, Math.ceil(d / step));
-    for (let s = 0; s < steps; s++) {
-      const t = s / steps, t2 = t * t, t3 = t2 * t;
-      out.push([
-        0.5 * (2 * p1[0] + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
-        0.5 * (2 * p1[1] + (-p0[1] + p2[1]) * t + (2 * p0[1] - 5 * p1[1] + 4 * p2[1] - p3[1]) * t2 + (-p0[1] + 3 * p1[1] - 3 * p2[1] + p3[1]) * t3)
-      ]);
-    }
-  }
-  out.push([pts[n - 1][0], pts[n - 1][1]]);
-  return out;
-}
-
-function buildStroke(def) {
-  const P = sampleCR(def.pts, 0.7), N = P.length;
-  const cost = new Array(N).fill(0);
-  for (let i = 1; i < N; i++) {
-    const dx = P[i][0] - P[i - 1][0], dy = P[i][1] - P[i - 1][1];
-    const l = Math.hypot(dx, dy) || 1e-6;
-    let f = 1;
-    if (i < N - 1) {                       // slow down where the stroke turns sharply
-      const ex = P[i + 1][0] - P[i][0], ey = P[i + 1][1] - P[i][1];
-      const l2 = Math.hypot(ex, ey) || 1e-6;
-      const c = Math.max(-1, Math.min(1, (dx * ex + dy * ey) / (l * l2)));
-      f = 1 + Math.min(1, Math.acos(c) / (Math.PI / 2)) * 9;
-    }
-    cost[i] = l * f;
-  }
-  const total = cost.reduce((a, b) => a + b, 0) || 1e-6;
-  const T = new Array(N).fill(0);
-  let acc = 0;
-  for (let i = 1; i < N; i++) { acc += cost[i]; T[i] = acc / total * def.dur; }
-  T[N - 1] = def.dur;
-  const half = def.nib / 2, a = -Math.PI / 4;          // italic nib, fixed at −45°
-  return { P, T, dur: def.dur, nx: Math.cos(a) * half, ny: Math.sin(a) * half, nibL: def.nib, blobStart: def.blobStart || 0, blobEnd: def.blobEnd || 0 };
-}
-
-const STROKES = {
-  main:   buildStroke({ pts: PTS.main,   nib: 13, dur: 3.30, blobStart: 4.2, blobEnd: 2.6 }),
-  cross:  buildStroke({ pts: PTS.cross,  nib: 13, dur: 0.12 }),
-  dot:    buildStroke({ pts: PTS.dot,    nib: 8,  dur: 0.05 }),     // the dot of the i — short nib, no blobs
-  swoosh: buildStroke({ pts: PTS.swoosh, nib: 5,  dur: 1.00, blobStart: 1.6, blobEnd: 1.0 })
-};
-
-function upper(T, x) { let lo = 0, hi = T.length; while (lo < hi) { const m = (lo + hi) >> 1; if (T[m] <= x) lo = m + 1; else hi = m; } return lo; }
-
-const heroCanvas = $('hero-canvas');
-const hctx = heroCanvas.getContext('2d');
-let heroBox = { x: 0, y: 0, w: 1, h: 1 };
-let heroProg = { main: 0, cross: 0, dot: 0, swoosh: 0 };
-
-function drawStroke(ctx, st, p) {
-  if (p <= 0) return;
-  const P = st.P, T = st.T, N = P.length;
-  let k;
-  if (p >= 1) k = N - 1;
-  else { k = upper(T, p * st.dur) - 1; k = Math.max(0, Math.min(N - 1, k)); }
-  const nx = st.nx, ny = st.ny;
-  ctx.beginPath();
-  for (let i = 1; i <= k; i++) {
-    const a = P[i - 1], b = P[i];
-    // order each quad so every subpath has the same winding (the nonzero fill then unions them)
-    if ((b[0] - a[0]) * ny - (b[1] - a[1]) * nx > 0) {
-      ctx.moveTo(a[0] + nx, a[1] + ny); ctx.lineTo(b[0] + nx, b[1] + ny);
-      ctx.lineTo(b[0] - nx, b[1] - ny); ctx.lineTo(a[0] - nx, a[1] - ny); ctx.closePath();
-    } else {
-      ctx.moveTo(a[0] + nx, a[1] + ny); ctx.lineTo(a[0] - nx, a[1] - ny);
-      ctx.lineTo(b[0] - nx, b[1] - ny); ctx.lineTo(b[0] + nx, b[1] + ny); ctx.closePath();
-    }
-  }
-  ctx.fill();
-  if (k >= 1) {                                  // hairline core so thin parts never vanish
-    ctx.beginPath(); ctx.moveTo(P[0][0], P[0][1]);
-    for (let i = 1; i <= k; i++) ctx.lineTo(P[i][0], P[i][1]);
-    ctx.lineWidth = 1.6; ctx.stroke();
-  }
-  if (st.blobStart > 0 && p > 0) { ctx.beginPath(); ctx.arc(P[0][0], P[0][1], st.blobStart, 0, Math.PI * 2); ctx.fill(); }
-  if (st.blobEnd > 0 && p >= 1) { const e = P[N - 1]; ctx.beginPath(); ctx.arc(e[0], e[1], st.blobEnd, 0, Math.PI * 2); ctx.fill(); }
-}
-
-function drawHero(prog) {
-  if (prog) heroProg = prog;
-  const W = heroCanvas.width, H = heroCanvas.height;
-  if (!W || !H) return;
-  hctx.setTransform(1, 0, 0, 1, 0, 0);
-  hctx.clearRect(0, 0, W, H);
-  hctx.setTransform(W / 760, 0, 0, H / 300, 0, 0);
-  hctx.fillStyle = INK; hctx.strokeStyle = INK;
-  hctx.lineCap = 'round'; hctx.lineJoin = 'round';
-  drawStroke(hctx, STROKES.main, heroProg.main);
-  drawStroke(hctx, STROKES.cross, heroProg.cross);
-  drawStroke(hctx, STROKES.dot, heroProg.dot);
-  drawStroke(hctx, STROKES.swoosh, heroProg.swoosh);
-}
-
-function sizeHeroCanvas() {
-  const r = heroCanvas.getBoundingClientRect();
-  heroBox = { x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, h: r.height };
-  const bw = Math.max(1, Math.round(r.width * DPR)), bh = Math.max(1, Math.round(r.height * DPR));
-  if (heroCanvas.width !== bw || heroCanvas.height !== bh) { heroCanvas.width = bw; heroCanvas.height = bh; }
-  drawHero();
-}
-const wordToDoc = (x, y) => ({ x: heroBox.x + x / 760 * heroBox.w, y: heroBox.y + y / 300 * heroBox.h });
-function penOnStroke(st, p) {
-  const P = st.P, T = st.T, N = P.length;
-  const tau = clamp01(p) * st.dur;
-  let k = upper(T, tau) - 1; k = Math.max(0, Math.min(N - 2, k));
-  const t0 = T[k], t1 = T[k + 1];
-  const f = t1 > t0 ? clamp01((tau - t0) / (t1 - t0)) : 0;
-  return wordToDoc(P[k][0] + (P[k + 1][0] - P[k][0]) * f, P[k][1] + (P[k + 1][1] - P[k][1]) * f);
-}
-
-/* =====================================================================
-   measuring handwritten text into lines + making a "write" piece
-   ===================================================================== */
-function measureLines(chars, rFactor) {
-  const sx = window.scrollX, sy = window.scrollY;
-  const items = chars.map(el => {
-    const r = el.getBoundingClientRect();
-    return { el, l: r.left + sx, r: r.right + sx, cx: r.left + sx + r.width / 2, mid: r.top + sy + r.height / 2, h: r.height };
-  });
-  const lines = [];
-  for (const it of items) {
-    let L = null;
-    for (const cand of lines) {
-      if (cand.n === 0) continue;
-      const pred = cand.fit.yMean + cand.fit.m * (it.cx - cand.fit.xMean);
-      if (Math.abs(pred - it.mid) < Math.max(8, Math.min(cand.h, it.h) * 0.42)) { L = cand; break; }
-    }
-    if (!L) { L = { left: it.l, right: it.r, h: it.h, n: 0, chars: [], fit: null, _pts: [] }; lines.push(L); }
-    L.left = Math.min(L.left, it.l); L.right = Math.max(L.right, it.r);
-    L.h = Math.max(L.h, it.h);
-    L._pts.push([it.cx, it.mid]); L.n++;
-    L.fit = fitLine(L._pts);
-    L.chars.push(it);
-  }
-  lines.sort((a, b) => a.fit.yMean - b.fit.yMean);
-  for (const L of lines) {
-    L.r = Math.max(3.5, Math.min(9, L.h * rFactor));
-    L.sweep = (L.right - L.left) + 0.6 * L.r;
-    L.mid = L.fit.yMean;                       // a glyph is "written" near the line's middle height
-  }
-  return lines;
-}
-function fitLine(pts) {                        // least-squares y = yMean + m (x - xMean); handles tilted text
-  const n = pts.length;
-  let mx = 0, my = 0;
-  for (const [x, y] of pts) { mx += x; my += y; }
-  mx /= n; my /= n;
-  let num = 0, den = 0;
-  for (const [x, y] of pts) { num += (x - mx) * (y - my); den += (x - mx) * (x - mx); }
-  return { xMean: mx, yMean: my, m: den > 1e-6 ? num / den : 0 };
-}
-
-function makeWritePiece(lines) {
-  const total = lines.reduce((s, L) => s + L.sweep, 0) || 1;
-  function at(t) {
-    let x = clamp01(t) * total, idx = lines.length - 1;
-    for (let i = 0; i < lines.length; i++) { if (x <= lines[i].sweep || i === lines.length - 1) { idx = i; break; } x -= lines[i].sweep; }
-    const L = lines[idx];
-    const d = Math.max(0, Math.min(L.sweep, x));
-    const th = d / (1.15 * L.r);
-    const px = L.left + d - 0.45 * L.r * Math.sin(th);
-    const ly = L.fit.yMean + L.fit.m * (px + 0.45 * L.r * Math.sin(th) - L.fit.xMean);
-    return { x: px, y: ly + L.r * Math.cos(th) - 0.3 * L.r, idx, L };
-  }
-  let last = -1;
-  function draw(t) {
-    t = clamp01(t);
-    if (t === last) return;
-    last = t;
-    const cur = at(t);
-    lines.forEach((L, i) => {
-      for (const c of L.chars) {
-        const on = t >= 1 ? true : t <= 0 ? false : (i < cur.idx) || (i === cur.idx && cur.x >= c.cx - 0.9 * L.r);
-        c.el.classList.toggle('on', on);
-      }
-    });
-  }
-  const a = at(0), b = at(1);
-  return {
-    start: [a.x, a.y], end: [b.x, b.y], L: total,
-    at: t => { const p = at(t); return [p.x, p.y]; },
-    draw
-  };
-}
-
-/* =====================================================================
-   SVG path helpers
-   ===================================================================== */
-function crD(pts, closed) {
-  const n = pts.length;
-  if (n < 2) return '';
-  const P = i => pts[closed ? ((i % n) + n) % n : Math.max(0, Math.min(n - 1, i))];
-  let d = 'M' + r1(pts[0][0]) + ' ' + r1(pts[0][1]);
-  const last = closed ? n : n - 1;
-  for (let i = 0; i < last; i++) {
-    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
-    d += 'C' + r1(p1[0] + (p2[0] - p0[0]) / 6) + ' ' + r1(p1[1] + (p2[1] - p0[1]) / 6) + ' ' +
-         r1(p2[0] - (p3[0] - p1[0]) / 6) + ' ' + r1(p2[1] - (p3[1] - p1[1]) / 6) + ' ' + r1(p2[0]) + ' ' + r1(p2[1]);
-  }
-  return d + (closed ? 'Z' : '');
-}
-function polyD(pts) {
-  return pts.map((p, i) => (i ? 'L' : 'M') + r1(p[0]) + ' ' + r1(p[1])).join('');
-}
-function circlePts(cx, cy, rx, ry, rot, turns, start) {
-  const total = Math.PI * 2 * turns, N = 84, pts = [], cs = Math.cos(rot), sn = Math.sin(rot);
-  for (let i = 0; i <= N; i++) {
-    const u = i / N, a = start + total * u;
-    const k = 1 + 0.085 * u + 0.03 * Math.sin(a * 2.1 + 1.1) + 0.016 * Math.sin(a * 3.3 + 0.4);
-    const x = Math.cos(a) * rx * k, y = Math.sin(a) * ry * k;
-    pts.push([cx + x * cs - y * sn, cy + x * sn + y * cs]);
-  }
-  return pts;
-}
-function heartPts(cx, cy, size) {
-  const raw = [], N = 48, turns = 1.035;
-  for (let i = 0; i <= N; i++) {
-    const t = Math.PI + Math.PI * 2 * turns * (i / N);
-    const s = Math.sin(t);
-    raw.push([16 * s * s * s, -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t))]);
-  }
-  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-  for (const [x, y] of raw) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); minY = Math.min(minY, y); maxY = Math.max(maxY, y); }
-  const sc = Math.min(size / (maxX - minX), size / (maxY - minY));
-  const ox = cx - ((minX + maxX) / 2) * sc, oy = cy - ((minY + maxY) / 2) * sc;
-  return raw.map(([x, y]) => [ox + x * sc, oy + y * sc]);
-}
-
-/* little icons for the process steps, in a 0..56 box */
-const ICONS = {
-  talk: [
-    { smooth: true,  pts: [[10,13],[13,8],[22,6],[34,7],[43,10],[47,17],[45,25],[37,30],[25,31],[18,37],[19,30],[11,28],[6,22],[10,13]] },
-    { smooth: false, pts: [[16,19],[17.4,19]] },
-    { smooth: false, pts: [[27,19],[28.4,19]] },
-    { smooth: false, pts: [[38,19],[39.4,19]] }
-  ],
-  sketch: [
-    { smooth: false, pts: [[13,39],[36,14],[42,20],[19,45],[9,47],[13,39]] },
-    { smooth: false, pts: [[31,19],[37,25]] },
-    { smooth: true,  pts: [[7,53],[18,50],[30,53],[42,50],[50,52]] }
-  ],
-  build: [
-    { smooth: false, pts: [[21,15],[8,28],[21,41]] },
-    { smooth: false, pts: [[35,11],[22,45]] },
-    { smooth: false, pts: [[36,15],[49,28],[36,41]] }
-  ],
-  launch: [
-    { smooth: false, pts: [[5,31],[51,7],[33,47],[25,33],[5,31]] },
-    { smooth: false, pts: [[25,33],[51,7]] },
-    { smooth: false, pts: [[25,33],[24,45],[33,47]] }
-  ]
-};
-
-/* =====================================================================
-   hero doodle canvas — draw with the pen on the first screen
-   ===================================================================== */
-const doodle = $('doodle');
-const dctx = doodle.getContext('2d');
-let doodleStrokes = [], doodleCur = null;
-function sizeDoodle() {
-  const r = doodle.getBoundingClientRect();
-  doodle.width = Math.max(1, Math.round(r.width * DPR));
-  doodle.height = Math.max(1, Math.round(r.height * DPR));
-  drawDoodle();
-}
-function drawDoodle() {
-  const W = doodle.width, H = doodle.height;
-  dctx.setTransform(1, 0, 0, 1, 0, 0); dctx.clearRect(0, 0, W, H);
-  dctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-  dctx.lineCap = 'round'; dctx.lineJoin = 'round'; dctx.lineWidth = 2.6;
-  for (const s of doodleStrokes) {
-    const P = s.pts;
-    dctx.strokeStyle = s.color; dctx.fillStyle = s.color;
-    if (P.length === 1) { dctx.beginPath(); dctx.arc(P[0][0], P[0][1], 1.7, 0, Math.PI * 2); dctx.fill(); continue; }
-    dctx.beginPath(); dctx.moveTo(P[0][0], P[0][1]);
-    for (let i = 1; i < P.length - 1; i++) dctx.quadraticCurveTo(P[i][0], P[i][1], (P[i][0] + P[i + 1][0]) / 2, (P[i][1] + P[i + 1][1]) / 2);
-    dctx.lineTo(P[P.length - 1][0], P[P.length - 1][1]);
-    dctx.stroke();
-  }
-}
-function initDoodle() {
-  if (FINE) doodle.classList.add('draw');
-  doodle.addEventListener('pointerdown', e => {
-    if (e.pointerType === 'touch' || !intro.done) return;
-    const r = doodle.getBoundingClientRect();
-    doodleCur = { color: INK, pts: [[e.clientX - r.left, e.clientY - r.top]] };
-    doodleStrokes.push(doodleCur);
-    drawDoodle();
-  });
-  window.addEventListener('pointermove', e => {
-    if (!doodleCur) return;
-    const r = doodle.getBoundingClientRect();
-    const p = [e.clientX - r.left, e.clientY - r.top], q = doodleCur.pts[doodleCur.pts.length - 1];
-    if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 1.4) { doodleCur.pts.push(p); drawDoodle(); }
-  });
-  const end = () => { doodleCur = null; };
-  window.addEventListener('pointerup', end);
-  window.addEventListener('pointercancel', end);
-}
-
-/* =====================================================================
-   the ink bottle — dip to change colour
-   ===================================================================== */
-const bottle = $('bottle');
-function applyInk() {
-  INK = INKS[inkIndex].ink;
-  document.documentElement.style.setProperty('--ink', INK);
-  drawHero(); drawDoodle();
-  bottle.setAttribute('aria-label', 'Ink colour: ' + INKS[inkIndex].name + '. Click to dip the pen in the next colour');
-  bottle.title = 'Ink: ' + INKS[inkIndex].name + ' — dip for ' + INKS[(inkIndex + 1) % INKS.length].name;
-}
-function initBottle() {
-  bottle.addEventListener('click', () => {
-    inkIndex = (inkIndex + 1) % INKS.length;
-    applyInk();
-    bottle.classList.remove('wobble'); void bottle.offsetWidth; bottle.classList.add('wobble');
-  });
-  applyInk();
-}
-
-/* =====================================================================
-   the scroll ink layer
-   ===================================================================== */
-const scrollSvg = $('scroll-ink');
-// Distances in ink pixels per scroll pixel before fitting to the viewport.
-const PACE = { write: 3, circle: 4, tick: 5, icon: 4, heart: 3.5 };
-let items = [];              // every annotation, in document order
-let groups = [];             // annotations that share a row
-let actions = [];            // the scroll timeline: glide, rail, hop, ink
-let rail = null;             // the continuous pen stroke
-let rest = { x: 0, y: 0 };
-let greetPiece = null;
-let scrollTarget = null;
-let lastS = -1;
-
-/* ---------- scroll ink: measured annotations ---------- */
-function buildItems() {
-  const SX = window.scrollX, SY = window.scrollY;
-  const rectDoc = el => { const r = el.getBoundingClientRect(); return { x: r.left + SX, y: r.top + SY, w: r.width, h: r.height, cx: r.left + SX + r.width / 2, cy: r.top + SY + r.height / 2 }; };
-  const list = [];
-  let row;
-  const addPath = (d, cls, width) => {
-    const p = document.createElementNS(SVGNS, 'path');
-    p.setAttribute('d', d);
-    if (cls) p.setAttribute('class', cls);
-    if (width) p.style.strokeWidth = width + 'px';
-    p.style.visibility = 'hidden';
-    scrollSvg.appendChild(p);
-    const len = Math.max(1, p.getTotalLength());
-    let last = -1;
-    const pc = {
-      L: len,
-      at: t => { const q = p.getPointAtLength(len * clamp01(t)); return [q.x, q.y]; },
-      draw: t => {
-        t = clamp01(t);
-        if (Math.abs(t - last) < 1e-4) return;
-        last = t;
-        p.style.visibility = t > 0.0005 ? 'visible' : 'hidden';
-        p.style.strokeDasharray = len + ' ' + len;
-        p.style.strokeDashoffset = String(len * (1 - t));
-      }
-    };
-    pc.start = pc.at(0); pc.end = pc.at(1);
-    const box = p.getBBox();
-    list.push({ kind: cls, pc, row, top: box.y, bottom: box.y + box.height });
-  };
-  const addWrite = el => {
-    const chars = CHAR_MAP.get(el);
-    if (!chars || !chars.length) return;
-    const pc = makeWritePiece(measureLines(chars, 0.2));
-    const r = rectDoc(el);
-    list.push({ kind: 'write', pc, row: row || el, top: r.y, bottom: r.y + r.h });
-  };
-
-  // about
-  addWrite($('h-about'));
-  // process
-  addWrite($('h-process'));
-  document.querySelectorAll('#steps .step').forEach((stepEl, i) => {
-    row = stepEl;
-    const r = rectDoc(stepEl.querySelector('.step__num span'));
-    addPath(crD(circlePts(r.cx, r.cy, r.w / 2 + 15, r.h / 2 + 7, -0.07, 1.1, 0.55)), 'circle');
-    addWrite(stepEl.querySelector('.step__title'));
-    const ir = rectDoc(stepEl.querySelector('.step__icon'));
-    const defs = ICONS[(STEPS[i] && STEPS[i].icon) || 'talk'] || ICONS.talk;
-    for (const st of defs) {
-      const pts = st.pts.map(([x, y]) => [ir.x + x * ir.w / 56, ir.y + y * ir.h / 56]);
-      addPath(st.smooth ? crD(pts, false) : polyD(pts), 'icon');
-    }
-  });
-  // work
-  row = null;
-  addWrite($('h-work'));
-  document.querySelectorAll('#cards .card').forEach(card => {
-    const r = rectDoc(card.querySelector('.tick'));
-    row = Math.round(r.cy);
-    addPath(polyD([[7, 19.5], [14.5, 26.5], [29.5, 8]].map(([x, y]) => [r.x + x * r.w / 36, r.y + y * r.h / 36])), 'tick', 3.2);
-    addWrite(card.querySelector('.card__name'));
-  });
-  // contact
-  row = null;
-  addWrite($('h-contact'));
-  row = $('contact-btn');
-  const b = rectDoc($('contact-btn'));
-  addPath(crD(circlePts(b.cx, b.cy, b.w / 2 + 10, b.h / 2 + 12, -0.045, 1.08, 0.5)), 'circle');
-  const h = rectDoc($('heart'));
-  addPath(crD(heartPts(h.cx, h.cy, Math.min(h.w, h.h) * 0.98), false), 'heart', 2.8);
-  return list;
-}
-
-/* Annotations that share a row (same step, same card line, a heading alone) become one detour. */
-function buildGroups(list) {
-  const groups = [];
-  for (const it of list) {
-    const g = groups[groups.length - 1];
-    if (g && g.items[0].row === it.row) {
-      g.items.push(it); g.top = Math.min(g.top, it.top); g.bottom = Math.max(g.bottom, it.bottom);
-    } else {
-      groups.push({ items: [it], top: it.top, bottom: it.bottom });
-    }
-  }
-  for (const g of groups) g.anchor = (g.top + g.bottom) / 2;
-  return groups;
-}
-
-/* Only the connectors beside content have row stops. Inside a loop the pen
-   can cross the same height three times, so record distance as we build. */
-function makeRailPath(w) {
-  const path = document.createElementNS(SVGNS, 'path');
-  path.setAttribute('class', 'rail');
-  path.style.visibility = 'hidden';
-  scrollSvg.prepend(path);
-  const boxes = Array.from(document.querySelectorAll('.sec .wrap'), el => {
-    const r = el.getBoundingClientRect();
-    return { top: r.top + scrollY, bottom: r.bottom + scrollY, inset: r.left };
-  });
-  const top = document.querySelector('.hero').getBoundingClientRect().bottom + scrollY;
-  const end = document.querySelector('.footer').getBoundingClientRect().top + scrollY - 20;
-  const gutter = boxes[0].inset;
-  const left = gutter * .52, right = w - left;
-  const stops = [];
-  let d = 'M' + w * .49 + ' ' + top;
-  let y = top;
-  const curve = (...c) => { d += ' C' + c.map(r1).join(' '); y = c[5]; };
-  function mark(group = null, pace = 1) {
-    path.setAttribute('d', d);
-    stops.push({ length: path.getTotalLength(), y, group, pace });
-  }
-  // Scale the two loops independently to the open space between sections.
-  function sweep(i, bottom) {
-    const start = y, h = bottom - start, span = right - left;
-    const X = u => left + span * u, Y = v => start + h * v;
-    const c = (a,b,e,f,u,v) => curve(X(a),Y(b),X(e),Y(f),X(u),Y(v));
-    if (i === 0) {
-      c(.36,.52, 0,.25, 0,1);
-    } else if (i === 2) {
-      c(1,.48, .91,.37, .79,.34);
-      c(.61,.27, .49,.62, .30,.63);
-      c(.14,.65, 0,.56, 0,1);
-    } else if (i === 4) {
-      c(1,.86, .87,1, .72,.82);
-      c(.54,.61, .38,.36, .21,.91);
-    } else {
-      // Reserve space for the dip that precedes the crossing, including on
-      // landscape phones where the curve briefly reverses upwards.
-      stops.at(-1).clearance = h * .42;
-      const big = i === 3;
-      const cx = X(big ? .30 : .27), cy = Y(big ? .49 : .45);
-      const rx = Math.min(span * (big ? .095 : .063), h * (big ? .44 : .22));
-      const ry = Math.min(h * .32, rx * (big ? .75 : 1.4));
-      if (big) {
-        curve(left,Y(.95), cx-rx*1.6,cy+ry*1.45, cx,cy);
-        mark();
-        curve(cx+rx*1.65,cy-ry*1.5, cx+rx*.54,cy+ry*1.48, cx-rx*.45,cy+ry*.9);
-        mark(null, 2.2);
-        curve(cx-rx*1.5,cy+ry*.28, cx+rx*.42,cy-ry*1.56, X(.44),Y(.32));
-        c(.55,.87, .67,.40, .78,.63);
-        c(.88,.84, 1,.43, 1,1);
-      } else {
-        curve(left,Y(.69), cx-rx*1.7,cy-ry*1.04, cx,cy);
-        mark();
-        curve(cx+rx*1.32,cy+ry*.81, cx-rx*.56,cy+ry*1.59, cx-rx*.39,cy+ry*.48);
-        mark(null, 2.2);
-        curve(cx-rx*.21,cy-ry*.71, cx+rx*.93,cy-ry*.84, X(.40),Y(.46));
-        c(.53,.97, .58,.24, .71,.48);
-        c(.86,.76, 1,.36, 1,1);
-      }
-    }
-    mark();
-  }
-  boxes.forEach((box, i) => {
-    const side = i % 2 ? -1 : 1;
-    const edge = i % 2 ? right : left;
-    sweep(i, box.top - 18);
-    const from = y, to = box.bottom + 18;
-    // Ease into the margin without a kink at a stop or a section boundary.
-    const phase = v => (v-from)/(to-from)*Math.PI*2;
-    const amp = side * gutter * .24;
-    const X = v => edge + amp * (Math.sin(phase(v)) - .5*Math.sin(2*phase(v)));
-    const slope = v => amp * (Math.cos(phase(v)) - Math.cos(2*phase(v))) * 2*Math.PI/(to-from);
-    let prev = edge;
-    function along(next, group) {
-      const count = Math.max(1, Math.ceil(10*(next-y)/(to-from)));
-      const delta = (next-y)/count;
-      for (let j = 0; j < count; j++) {
-        const dest = y + delta, xx = X(dest);
-        const h = delta/3;
-        curve(prev+slope(y)*h, y+h, xx-slope(dest)*h, dest-h, xx, dest);
-        prev = xx;
-      }
-      mark(group);
-    }
-    for (const g of groups) if (g.anchor >= box.top && g.anchor <= box.bottom) along(g.anchor, g);
-    along(to, null);
-  });
-  sweep(4, end);
-  const len = path.getTotalLength();
-  path.style.strokeDasharray = len + ' ' + len;
-  return {
-    stops, len, top,
-    at(l) { const p = path.getPointAtLength(l); return [p.x, p.y]; },
-    draw(l) {
-      path.style.visibility = l > 0 ? 'visible' : 'hidden';
-      path.style.strokeDashoffset = String(len - l);
-    }
-  };
-}
-
-
-/* Each stop has a window of scroll positions where the pen is visible. Share
-   space in proportion to stroke length, splitting only where a window binds.
-   This keeps a long sweep from rushing every later heading on a short screen. */
-function planScroll(docH) {
-  const vh = innerHeight, max = Math.max(1, docH - vh);
-  const margin = Math.min(76, vh * .18), nav = Math.min(90, vh * .26);
-  const seq = [], stops = [{ index: 0, weight: 0, s: 0 }];
-  let weight = 0, length = 0;
-  function add(action, duration) {
-    weight += duration;
-    seq.push({ ...action, weight, length });
-  }
-  function visible(y, group, clearance = 0) {
-    // For a wrapped row taller than the usable screen, prioritize its centre.
-    const half = group ? Math.min((group.bottom-group.top)/2, (vh-nav-margin)*.32) : 0;
-    stops.push({ index: seq.length, weight, min: Math.max(0, y+half-vh+margin+Math.min(clearance, vh*.28)), max: Math.min(max, y-half-nav) });
-  }
-  add({ kind: 'glide', a: [rest.x,rest.y], b: rail.at(0) }, Math.max(90, rail.top-vh+60));
-  visible(rail.top);
-  for (const stop of rail.stops) {
-    const { group, y } = stop;
-    add({ kind: 'rail', from: length, to: stop.length }, (stop.length-length)*stop.pace/4.5);
-    length = stop.length;
-    visible(y, group, stop.clearance);
-    if (!group) continue;
-    const origin = rail.at(length);
-    let pos = origin;
-    function hop(dest) {
-      const distance = Math.hypot(dest[0]-pos[0], dest[1]-pos[1]);
-      add({ kind: 'hop', a: pos, b: dest }, 3 + distance/16);
-      pos = dest;
-    }
-    for (const item of group.items) {
-      hop(item.pc.start);
-      add({ kind: 'ink', item, itemIndex: items.indexOf(item) }, Math.max(3, item.pc.L/PACE[item.kind]));
-      pos = item.pc.end;
-    }
-    hop(origin);
-    visible(y, group);
-  }
-  stops.at(-1).s = max;
-  function fit(lo, hi) {
-    const a = stops[lo], b = stops[hi];
-    const scale = (b.s-a.s)/(b.weight-a.weight);
-    const time = w => a.s + (w-a.weight)*scale;
-    let split = -1, error = .001;
-    for (let i = lo+1; i < hi; i++) {
-      const p = stops[i], target = time(p.weight);
-      p.s = Math.max(a.s, Math.min(b.s, Math.max(p.min, Math.min(p.max, target))));
-      if (Math.abs(target-p.s) > error) { split = i; error = Math.abs(target-p.s); }
-    }
-    if (split >= 0) { fit(lo, split); fit(split, hi); return; }
-    for (let i = a.index; i < b.index; i++) {
-      seq[i].s0 = i === a.index ? a.s : seq[i-1].s1;
-      seq[i].s1 = i+1 === b.index ? b.s : time(seq[i].weight);
-    }
-  }
-  fit(0, stops.length-1);
-  return seq;
-}
-
-
-/* Which action is active at scroll position s, and how far through it (0..1). Binary search. */
-function actionAt(s) {
-  let lo = 0, hi = actions.length - 1, k = 0;
-  while (lo <= hi) { const mid = (lo + hi) >> 1; if (actions[mid].s1 <= s) lo = mid + 1; else hi = mid - 1; }
-  k = Math.max(0, Math.min(actions.length - 1, lo));
-  const a = actions[k];
-  return { a, k, t: a.s1 > a.s0 ? clamp01((s - a.s0) / (a.s1 - a.s0)) : 1 };
-}
-
-function updateScroll(force) {
-  if (!intro.done || REDUCED || !actions.length) return;
-  const s = window.scrollY;
-  if (!force && s === lastS) return;
-  lastS = s;
-  if (s <= 0) {
-    // before the first scroll: nothing drawn yet, pen rests where the intro left it
-    items.forEach(it => it.pc.draw(0));
-    rail.draw(0);
-    scrollTarget = { x: rest.x, y: rest.y, lift: 1 };
-    return;
-  }
-  const { a, k, t } = actionAt(s);
-  // ink: every annotation is untouched, partially drawn (the current one), or complete.
-  // Annotations are drawn in order, so the last ink action at or before k is the furthest one reached.
-  let done = -1;
-  for (let j = k; j >= 0; j--) { if (actions[j].kind === 'ink') { done = actions[j].itemIndex; break; } }
-  items.forEach((it, i) => {
-    if (i < done) it.pc.draw(1);
-    else if (i === done) it.pc.draw(a.kind === 'ink' ? t : 1);
-    else it.pc.draw(0);
-  });
-  const length = a.kind === 'rail' ? a.from + (a.to-a.from)*t : a.length;
-  rail.draw(length);
-  let p, lift = 0;
-  if (a.kind === 'rail') p = rail.at(length);
-  else if (a.kind === 'ink') p = a.item.pc.at(t);
-  else {
-    p = [a.a[0] + (a.b[0]-a.a[0])*t, a.a[1] + (a.b[1]-a.a[1])*t];
-    lift = Math.sin(Math.PI*t);
-  }
-  scrollTarget = { x: p[0], y: p[1], lift };
-}
-
-function rebuild() {
-  sizeHeroCanvas();
-  greetPiece = makeWritePiece(measureLines(greetChars, 0.26));
-  scrollSvg.innerHTML = '';
-  scrollSvg.style.height = '0px';
-  const docW = document.documentElement.clientWidth;
-  // Absolutely positioned ink and the old pen position must not size a new layout.
-  const docH = Math.round(document.body.getBoundingClientRect().height);
-  scrollSvg.setAttribute('width', docW); scrollSvg.setAttribute('height', docH);
-  scrollSvg.setAttribute('viewBox', '0 0 ' + docW + ' ' + docH);
-  scrollSvg.style.height = docH + 'px';
-  const e = penOnStroke(STROKES.swoosh, 1);
-  rest = { x: e.x, y: e.y };
-  items = buildItems();
-  groups = buildGroups(items);
-  rail = makeRailPath(docW);
-  actions = planScroll(docH);
-  lastS = -1;
-  if (REDUCED) { items.forEach(it => it.pc.draw(1)); rail.draw(rail.len); }
-  if (intro.done) updateScroll(true);
-}
-
-/* =====================================================================
-   the intro (time based, plays once)
-   ===================================================================== */
-const DUR = { glide: 0.70, greet: 1.10, toWord: 0.45, main: 3.30, toCross: 0.26, cross: 0.12, toDot: 0.10, dot: 0.05, toSwoosh: 0.20, swoosh: 1.00 };
-const SEGS = []; let END = 0;
-(function () { let t = 0; for (const k of Object.keys(DUR)) { SEGS.push({ name: k, s: t, d: DUR[k], e: t + DUR[k] }); t += DUR[k]; } END = t; })();
-const SEG = {}; SEGS.forEach(s => SEG[s.name] = s);
-
-const intro = { t: 0, done: false };
-let fadeTimers = [];
-
-function travel(a, b, u) {
-  const e = easeInOut(clamp01(u));
-  return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e - 28 * Math.sin(Math.PI * clamp01(u)), lift: 1 };
-}
-
-function introVisual(t) {
-  heroProg = {
-    main: clamp01((t - SEG.main.s) / SEG.main.d),
-    cross: clamp01((t - SEG.cross.s) / SEG.cross.d),
-    dot: clamp01((t - SEG.dot.s) / SEG.dot.d),
-    swoosh: clamp01((t - SEG.swoosh.s) / SEG.swoosh.d)
-  };
-  drawHero();
-  if (t < SEG.greet.s) greetPiece.draw(0);
-  else if (t >= SEG.greet.e) greetPiece.draw(1);
-  else greetPiece.draw((t - SEG.greet.s) / SEG.greet.d);
-
-  const asPt = a => ({ x: a[0], y: a[1] });
-  const g0 = asPt(greetPiece.at(0)), g1 = asPt(greetPiece.at(1));
-  const m0 = penOnStroke(STROKES.main, 0), m1 = penOnStroke(STROKES.main, 1);
-  const c0 = penOnStroke(STROKES.cross, 0), c1 = penOnStroke(STROKES.cross, 1);
-  const d0 = penOnStroke(STROKES.dot, 0), d1 = penOnStroke(STROKES.dot, 1);
-  const s0 = penOnStroke(STROKES.swoosh, 0), s1 = penOnStroke(STROKES.swoosh, 1);
-  const from = { x: window.innerWidth + 150, y: g0.y - 90 };
-  const on = (st, u) => { const p = penOnStroke(st, clamp01(u)); return { x: p.x, y: p.y, lift: 0 }; };
-  const u = n => (t - SEG[n].s) / SEG[n].d;
-
-  if (t < SEG.glide.e)  return travel(from, g0, u('glide'));
-  if (t < SEG.greet.e)  { const p = greetPiece.at(clamp01(u('greet'))); return { x: p[0], y: p[1], lift: 0 }; }
-  if (t < SEG.toWord.e) return travel(g1, m0, u('toWord'));
-  if (t < SEG.main.e)   return on(STROKES.main, u('main'));
-  if (t < SEG.toCross.e) return travel(m1, c0, u('toCross'));
-  if (t < SEG.cross.e)  return on(STROKES.cross, u('cross'));
-  if (t < SEG.toDot.e)  return travel(c1, d0, u('toDot'));
-  if (t < SEG.dot.e)    return on(STROKES.dot, u('dot'));
-  if (t < SEG.toSwoosh.e) return travel(d1, s0, u('toSwoosh'));
-  if (t < SEG.swoosh.e) return on(STROKES.swoosh, u('swoosh'));
-  return { x: s1.x, y: s1.y, lift: 1 };
-}
-
-function finishIntro(instant) {
-  if (intro.done) return;
-  intro.done = true; intro.t = END;
-  fadeTimers.forEach(clearTimeout); fadeTimers = [];
-  greetPiece.draw(1);
-  heroProg = { main: 1, cross: 1, dot: 1, swoosh: 1 };
-  drawHero();
-  const items = [['nav', 'on'], ['hero-headline', 'in'], ['hero-sub', 'in'], ['hero-cta', 'in'], ['hero-hint', 'in'], ['bottle', 'in']];
-  items.forEach(([id, cls], i) => {
-    const el = $(id);
-    if (instant || REDUCED) el.classList.add(cls);
-    else fadeTimers.push(setTimeout(() => el.classList.add(cls), 40 + i * 140));
-  });
-}
-
-/* =====================================================================
-   the pen: one rAF loop drives the intro and the scroll writing
-   ===================================================================== */
-const penEl = $('pen'), tiltEl = $('pen-tilt'), penSvg = $('pen-svg');
-const pen = { x: 0, y: 0, lift: 1, tilt: 0, started: false };
-let lastNow = 0;
-
-function frame(now) {
-  const dt = Math.min(0.05, Math.max(0, (now - lastNow) / 1000)); lastNow = now;
-  let target;
-  if (!intro.done && !REDUCED) {
-    intro.t = Math.min(END, intro.t + dt);
-    target = introVisual(intro.t);
-    if (intro.t >= END) finishIntro(false);
-  } else {
-    updateScroll();
-    target = scrollTarget || { x: rest.x, y: rest.y, lift: 1 };
-  }
-  const inScroll = intro.done || REDUCED;
-  if (!pen.started) { pen.x = target.x; pen.y = target.y; pen.lift = target.lift; pen.started = true; }
-  const px = pen.x, py = pen.y;
-  if (inScroll) {
-    // scroll mode: the pen is the tip of the ink — it moves exactly with scrollY, never trailing behind it
-    pen.x = target.x; pen.y = target.y;
-  } else {
-    pen.x += (target.x - pen.x) * 0.55;
-    pen.y += (target.y - pen.y) * 0.55;
-  }
-  pen.lift += (target.lift - pen.lift) * (inScroll ? 0.24 : 0.14);
-  const vx = pen.x - px;
-  const tiltT = Math.max(-9, Math.min(9, -vx * 0.55));
-  pen.tilt += (tiltT - pen.tilt) * 0.18;
-  const dist = Math.hypot(target.x - pen.x, target.y - pen.y);
-  const lift = pen.lift;
-  const arc = inScroll ? target.lift * 12 : lift * (12 + Math.min(16, dist * 0.18));
-  penEl.style.transform = 'translate3d(' + fmt(pen.x) + 'px,' + fmt(pen.y - arc) + 'px,0)';
-  // Lean inward along the right edge so the barrel stays on the paper.
-  const atEnd = clamp01(1 - (actions.at(-1).s1 - lastS) / 85);
-  const lean = inScroll ? 58 * clamp01(1 - (innerWidth-pen.x)/180) - 42 * atEnd : 0;
-  tiltEl.style.transform = 'rotate(' + fmt(pen.tilt - lean) + 'deg)';
-  const dx = 1 + 7 * lift, dy = 2 + 12 * lift, bl = 1.2 + 7 * lift, al = 0.5 - 0.24 * lift;
-  penSvg.style.filter = 'drop-shadow(' + fmt(dx) + 'px ' + fmt(dy) + 'px ' + fmt(bl) + 'px rgba(22,22,26,' + fmt(al) + '))';
-  requestAnimationFrame(frame);
-}
-
-/* =====================================================================
-   boot
-   ===================================================================== */
-function start() {
-  sizeDoodle();
-  rebuild();
-  lastNow = performance.now();
-  document.body.classList.add('ready');
-  if (REDUCED) {
-    penEl.style.display = 'none';
-    finishIntro(true);
-  } else if (window.scrollY > 4) {
-    finishIntro(true);                 // page restored mid-scroll: don't play the hero intro off-screen
-  }
-  requestAnimationFrame(frame);
-}
-
-render();
-initDoodle();
-initBottle();
-window.addEventListener('scroll', () => {
-  $('nav').classList.toggle('scrolled', window.scrollY > 24);
-  if (!intro.done && !REDUCED && window.scrollY > 4) finishIntro(true);
-}, { passive: true });
-let resizeT = 0;
-window.addEventListener('resize', () => { clearTimeout(resizeT); resizeT = setTimeout(rebuild, 180); });
-
-const fonts = document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve();
-Promise.race([fonts, new Promise(r => setTimeout(r, 2600))]).then(() => {
-  start();
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => rebuild());
-});
-})();
-</script>
+<script src="main.js"></script>
 </body>
 </html>
