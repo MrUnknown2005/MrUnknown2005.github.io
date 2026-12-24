@@ -2,156 +2,230 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Abir — local-first tools</title>
-<meta name="description" content="Abir builds local-first Windows tools and small web dashboards.">
-<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Abir — Desktop &amp; web developer</title>
+<meta name="description" content="Abir builds desktop and web tools. Habitat Studio case study, four more projects, and the code behind each decision.">
+<meta name="theme-color" content="#fff4dc">
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="studio.css">
 </head>
-<body>
+<body id="top">
 <a class="skip" href="#work">Skip to work</a>
-
-<div class="cursor" aria-hidden="true"><span class="cursor__ring"></span><span class="cursor__dot"></span></div>
-
-<header class="masthead">
-  <a class="masthead__mark" href="#top">Abir</a>
-  <nav class="masthead__nav" aria-label="Sections">
-    <a href="#work" data-magnetic>Work</a>
-    <a href="#about" data-magnetic>About</a>
-    <a href="#contact" data-magnetic>Contact</a>
+<header class="wrap">
+  <a class="logo" href="#top" aria-label="Abir, back to top">abir<span>.</span></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#habitat">Habitat</a>
+    <a href="#about">About</a>
+    <a class="outline" href="https://github.com/MrUnknown2005">GitHub ↗</a>
   </nav>
-  <a class="masthead__handle" href="https://github.com/MrUnknown2005" data-magnetic>@MrUnknown2005</a>
 </header>
-
-<main id="top">
-  <section class="hero" id="hero">
-    <p class="eyebrow reveal" style="--d:0">Portfolio — five projects</p>
-    <h1 class="hero__title">
-      <span class="line"><span style="--d:1">Software that</span></span>
-      <span class="line"><span style="--d:2">runs on your</span></span>
-      <span class="line"><span style="--d:3">machine.</span></span>
-    </h1>
-    <p class="hero__lede reveal" style="--d:4">
-      Local-first Windows tools and small web dashboards, built by Abir.
-      A 3D home designer, a PC assistant you can talk to, and the dashboards in between.
-    </p>
-    <a class="hero__cue reveal" style="--d:5" href="#work" data-magnetic>
-      <span>Selected work</span>
-      <span class="hero__cue-line" aria-hidden="true"></span>
-    </a>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>TypeScript</span><span>·</span><span>Python</span><span>·</span><span>JavaScript</span><span>·</span><span>Supabase</span><span>·</span><span>Capacitor</span><span>·</span><span>React</span><span>·</span><span>HTML</span><span>·</span><span>Vite</span><span>·</span>
-      <span>TypeScript</span><span>·</span><span>Python</span><span>·</span><span>JavaScript</span><span>·</span><span>Supabase</span><span>·</span><span>Capacitor</span><span>·</span><span>React</span><span>·</span><span>HTML</span><span>·</span><span>Vite</span><span>·</span>
+<main>
+  <section class="hero wrap" aria-labelledby="headline">
+    <div class="intro">
+      <p class="tag">Abir · Bangladesh</p>
+      <h1 id="headline">I build complete software tools<span>.</span></h1>
+      <p class="lead">From a local 3D home designer to a voice assistant for your PC — real projects, with the code behind each decision linked so you can check it.</p>
+      <div class="actions">
+        <a class="button" href="#habitat">Habitat case study ↓</a>
+        <a class="button ghost" href="#work">All five projects</a>
+      </div>
+      <p class="small">Nothing here is a fake demo. Illustrations are labelled as illustrations; the code links are the proof.</p>
     </div>
-  </div>
-
-  <section class="work" id="work">
-    <h2 class="eyebrow reveal">Selected work</h2>
-    <ol class="projects">
-      <li class="project reveal" style="--d:0">
-        <a class="project__link" href="https://github.com/MrUnknown2005/3D-project" >
-          <span class="project__fill" aria-hidden="true"></span>
-          <span class="project__index">01</span>
-          <span class="project__body">
-            <span class="project__title">Habitat Studio</span>
-            <span class="project__desc">A local 3D home designer for Windows. Draw a floor plan, furnish it, and edit any wall, floor or piece on its own.</span>
-          </span>
-          <span class="project__meta">
-            <span class="project__lang">TypeScript</span>
-            <span class="project__arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-      </li>
-      <li class="project reveal" style="--d:1">
-        <a class="project__link" href="https://github.com/MrUnknown2005/PY-CODES" >
-          <span class="project__fill" aria-hidden="true"></span>
-          <span class="project__index">02</span>
-          <span class="project__body">
-            <span class="project__title">Milena</span>
-            <span class="project__desc">A PC assistant you talk to, by voice or text. It opens apps, moves files, drives the mouse and reports system status.</span>
-          </span>
-          <span class="project__meta">
-            <span class="project__lang">Python</span>
-            <span class="project__arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-      </li>
-      <li class="project reveal" style="--d:2">
-        <a class="project__link" href="https://github.com/MrUnknown2005/UU-MLC-Nexus" >
-          <span class="project__fill" aria-hidden="true"></span>
-          <span class="project__index">03</span>
-          <span class="project__body">
-            <span class="project__title">UU-MLC Nexus</span>
-            <span class="project__desc">Membership, points and task management for a club committee, with Supabase authentication and a guest view.</span>
-          </span>
-          <span class="project__meta">
-            <span class="project__lang">JavaScript</span>
-            <span class="project__arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-      </li>
-      <li class="project reveal" style="--d:3">
-        <a class="project__link" href="https://github.com/MrUnknown2005/Central-Hub" >
-          <span class="project__fill" aria-hidden="true"></span>
-          <span class="project__index">04</span>
-          <span class="project__body">
-            <span class="project__title">Central Hub</span>
-            <span class="project__desc">A project tracker for the web and Android. Supabase for data, Capacitor for the build.</span>
-          </span>
-          <span class="project__meta">
-            <span class="project__lang">TypeScript</span>
-            <span class="project__arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-      </li>
-      <li class="project reveal" style="--d:4">
-        <a class="project__link" href="https://github.com/MrUnknown2005/Bashai" >
-          <span class="project__fill" aria-hidden="true"></span>
-          <span class="project__index">05</span>
-          <span class="project__body">
-            <span class="project__title">Bashai</span>
-            <span class="project__desc">A property listings site in plain HTML, CSS and JavaScript — search, detail pages and a dashboard.</span>
-          </span>
-          <span class="project__meta">
-            <span class="project__lang">HTML</span>
-            <span class="project__arrow" aria-hidden="true">↗</span>
-          </span>
-        </a>
-      </li>
-    </ol>
+    <figure class="machine" aria-labelledby="machine-cap">
+      <div class="screen">
+        <img src="assets/room.webp" width="1200" height="936" fetchpriority="high" alt="Illustration of a furnished living room with an orange sofa, green rug and TV.">
+      </div>
+      <div class="base" aria-hidden="true"></div>
+      <figcaption id="machine-cap">Habitat Studio, illustrated — the case study below links the real code.</figcaption>
+    </figure>
   </section>
 
-  <section class="about" id="about">
-    <h2 class="eyebrow reveal">About</h2>
-    <div class="about__grid">
-      <p class="about__lead reveal">
-        The work I care most about runs locally — a 3D home designer, a PC assistant
-        you can talk to, and the small dashboards around them.
-      </p>
-      <p class="about__body reveal">
-        TypeScript and Python mostly, with enough CSS to get out of the way. I like
-        software that opens instantly, works offline where it can, and doesn't ask
-        you to sign up before it will do anything.
-      </p>
+  <section id="habitat" class="feature" aria-labelledby="habitat-title">
+    <div class="wrap">
+      <p class="tag">Flagship case study · 01 / 05</p>
+      <h2 id="habitat-title">Habitat Studio</h2>
+      <p class="lead wide">A local 3D home designer for Windows. Build a floor plan on a flat plot, furnish it from the catalog, and edit each wall face, floor piece, or furnishing independently. It runs on your own PC; the editor and bundled catalog work offline once dependencies are installed.</p>
+      <div class="links">
+        <button class="see-how-btn" data-project="habitat" aria-haspopup="dialog">▶ See how it works</button>
+        <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/3D-project">Repository ↗</a>
+        <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/3D-project/blob/8c213c228bc4102bb15adb84e8f5591763427e7a/src/scene.ts#L315-L348">Pinned camera code ↗</a>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <h3>Plan view locks the camera</h3>
+          <p><strong>Problem.</strong> Arranging a room from above only works if walls stay aligned to the screen.</p>
+          <p><strong>Options.</strong> Free rotation everywhere, or a top-down plan camera with rotation disabled.</p>
+          <p><strong>Trade-off.</strong> Less freedom in plan view, in exchange for precise placement. Plan view also stays still while you edit.</p>
+          <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/3D-project/blob/8c213c228bc4102bb15adb84e8f5591763427e7a/src/scene.ts#L315-L348">Check the camera code ↗</a>
+        </article>
+        <article class="card">
+          <h3>Every piece edits independently</h3>
+          <p><strong>Problem.</strong> A room is not one object — each wall face, floor piece, and furnishing needs its own settings.</p>
+          <p><strong>Options.</strong> Edit whole rooms as units, or make every piece individually selectable.</p>
+          <p><strong>Trade-off.</strong> More selection and state to manage, in exchange for control down to one wall face or one tile.</p>
+          <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/3D-project">Check it in the repository ↗</a>
+        </article>
+        <article class="card">
+          <h3>Local first, no hosting bill</h3>
+          <p><strong>Problem.</strong> A hosted editor means servers, accounts, and a monthly cost to keep alive.</p>
+          <p><strong>Options.</strong> Host it for everyone, or ship a local app that runs on the user's PC.</p>
+          <p><strong>Trade-off.</strong> No public demo link, in exchange for offline use and zero running cost. Projects export as ZIP packages to move between machines.</p>
+          <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/3D-project">Launch steps in the README ↗</a>
+        </article>
+      </div>
+
+      <div class="views">
+        <figure>
+          <img src="assets/room.webp" width="1200" height="936" loading="lazy" alt="Illustration of the furnished room in 3D view.">
+          <figcaption>Illustration — 3D view. Not a screenshot.</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/plan.webp" width="1200" height="936" loading="lazy" alt="Illustration of the same room from directly above in plan view.">
+          <figcaption>Illustration — plan view. Not a screenshot.</figcaption>
+        </figure>
+      </div>
+
+      <div class="evidence">
+        <h3>Evidence</h3>
+        <p>The honest version: the images above are illustrations made for this portfolio, not captures from the app. The checkable proof is the public repository and the pinned code linked in each decision card — open them and read the actual implementation.</p>
+      </div>
+
+      <p class="limits"><strong>Honest limits.</strong> Habitat Studio needs Node.js 24 and Microsoft Edge on Windows; the first launch installs local dependencies. Named camera views and dimensioned floor-plan exports are still on the roadmap, not shipped.</p>
+    </div>
+  </section>
+
+  <section id="work" class="wrap" aria-labelledby="work-title">
+    <p class="tag">More work · 02–05</p>
+    <h2 id="work-title">Four more, each checkable</h2>
+    <div class="proof">
+      <article class="project" data-project="milena" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See how this project works">
+        <img src="assets/mic.webp" width="320" height="269" loading="lazy" alt="">
+        <div>
+          <p class="tag">PC assistant</p>
+          <h3>Milena</h3>
+          <p>If voice input becomes unavailable, you can still type the command and carry on.</p>
+          <p class="see-how">Click card — see how it works ↗</p>
+          <div class="links">
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/PY-CODES">Repository ↗</a>
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/PY-CODES/blob/b54fdeaab534b99cea19e3dd1ccc5298e885c28a/main.py#L60-L79">Input fallback code ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="project" data-project="central" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See how this project works">
+        <img src="assets/folder.webp" width="320" height="269" loading="lazy" alt="">
+        <div>
+          <p class="tag">Project tracker</p>
+          <h3>Central Hub</h3>
+          <p>Forgot the project name but remember the library? Search by tech stack, then narrow by status and category.</p>
+          <p class="see-how">Click card — see how it works ↗</p>
+          <div class="links">
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/Central-Hub">Repository ↗</a>
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/Central-Hub/blob/a78959ee596e84973327795efb62d3ad99c45447/src/hooks/useProjectSearch.ts#L16-L39">Search logic ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="project" data-project="nexus" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See how this project works">
+        <img src="assets/cup.webp" width="320" height="269" loading="lazy" alt="">
+        <div>
+          <p class="tag">Club dashboard</p>
+          <h3>UU-MLC Nexus</h3>
+          <p>The overdue badge refreshes when tasks change and compares deadlines to local midnight, so a task due today still counts as on time.</p>
+          <p class="see-how">Click card — see how it works ↗</p>
+          <div class="links">
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/UU-MLC-Nexus">Repository ↗</a>
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/UU-MLC-Nexus/blob/4bec5f6271122c9f5e91b04c6aeae332f3964227/src/hooks/useTodoBadges.js#L12-L38">Deadline logic ↗</a>
+          </div>
+        </div>
+      </article>
+      <article class="project" data-project="bashai" tabindex="0" role="button" aria-haspopup="dialog" aria-label="See how this project works">
+        <img src="assets/home.webp" width="320" height="269" loading="lazy" alt="">
+        <div>
+          <p class="tag">Rental search</p>
+          <h3>Bashai</h3>
+          <p>Combine city, maximum rent, and minimum bedrooms in one search; unrestricted numeric filters become null instead of silently filtering everything out.</p>
+          <p class="see-how">Click card — see how it works ↗</p>
+          <div class="links">
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/Bashai">Repository ↗</a>
+            <a target="_blank" rel="noopener" href="https://github.com/MrUnknown2005/Bashai/blob/9753ae6a42e15cf79bf41d57919b069a2ee330e2/search.js#L50-L66">Filter logic ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="strip" aria-label="About this page">
+    <div class="wrap">
+      <p><strong>This page:</strong> static HTML, CSS and a little vanilla JavaScript for animation (about 25 KB together), no trackers, no third-party requests — fonts and images are local files. External links load only when you click them.</p>
+    </div>
+  </section>
+
+  <section id="about" aria-labelledby="about-title">
+    <div class="wrap about">
+      <img src="assets/disk.webp" width="320" height="269" loading="lazy" alt="A floppy disk labeled Made in Bangladesh.">
+      <div>
+        <h2 id="about-title">About<span>.</span></h2>
+        <p>I'm Abir, a developer from Bangladesh. I work mostly in Python and TypeScript, building desktop and web tools: a 3D home designer, a PC voice assistant, project and club dashboards, and a rental search. I like software that opens quickly, keeps working when the internet drops, and costs nothing to keep alive. Every project above links to its public repository and the exact code behind one decision, so you never have to take my word for it — check any claim yourself in two clicks.</p>
+        <div class="actions">
+          <a class="button" href="mailto:abir2005.016@gmail.com">Say hello ↗</a>
+          <a class="button ghost" href="https://github.com/MrUnknown2005">GitHub ↗</a>
+        </div>
+        <p class="small">abir2005.016@gmail.com</p>
+      </div>
     </div>
   </section>
 </main>
-
-<footer class="footer" id="contact">
-  <p class="eyebrow reveal">Contact</p>
-  <a class="footer__mail" href="https://github.com/MrUnknown2005" data-magnetic>
-    <span>github.com/</span><span class="footer__mail-tail">MrUnknown2005</span>
-  </a>
-  <p class="footer__note reveal">Abir · Bangladesh · <span data-year>2026</span></p>
+<footer class="wrap">
+  <a class="logo" href="#top" aria-label="Abir, back to top">abir<span>.</span></a>
+  <p class="small">Desktop Studio v2 · No cookies, no analytics.</p>
+  <a href="#top">Back to top ↑</a>
 </footer>
 
-<script src="main.js"></script>
+<dialog id="project-dialog" aria-labelledby="dialog-title">
+  <button class="dialog-close" aria-label="Close">✕</button>
+  <p class="tag" id="dialog-tag"></p>
+  <h2 id="dialog-title"></h2>
+  <p class="lead" id="dialog-desc"></p>
+  <h3>How it works</h3>
+  <ol id="dialog-steps"></ol>
+  <div class="links" id="dialog-links"></div>
+</dialog>
+<script>
+const PROJECTS={
+ habitat:{tag:"Flagship · 3D home designer",title:"Habitat Studio",desc:"A local 3D home designer for Windows — plan, furnish and edit a home on your own PC, offline.",steps:["Draw the floor plan on a flat plot in top-down plan view, where the camera locks so walls stay aligned to the screen.","Switch to 3D view and furnish from the bundled catalog.","Click any wall face, floor piece or furnishing to edit it independently — every piece carries its own settings.","Export the project as a ZIP package to move it between machines. No account, no hosting bill."],links:[["Repository ↗","https://github.com/MrUnknown2005/3D-project"],["Pinned camera code ↗","https://github.com/MrUnknown2005/3D-project/blob/8c213c228bc4102bb15adb84e8f5591763427e7a/src/scene.ts#L315-L348"]]},
+ milena:{tag:"PC assistant",title:"Milena",desc:"A voice assistant for your PC that never leaves you stuck when the microphone fails.",steps:["Speak a command and Milena runs it on the PC.","If voice input becomes unavailable, the typed-input fallback takes over automatically.","Type the same command instead and carry on — no restart, no dead end."],links:[["Repository ↗","https://github.com/MrUnknown2005/PY-CODES"],["Input fallback code ↗","https://github.com/MrUnknown2005/PY-CODES/blob/b54fdeaab534b99cea19e3dd1ccc5298e885c28a/main.py#L60-L79"]]},
+ central:{tag:"Project tracker",title:"Central Hub",desc:"Find any of your projects again, even when you only remember what it was built with.",steps:["Type what you remember — a name, or a library from the tech stack.","Search matches across project names and tech stacks at once.","Narrow the results by status and category until the project you wanted is on screen."],links:[["Repository ↗","https://github.com/MrUnknown2005/Central-Hub"],["Search logic ↗","https://github.com/MrUnknown2005/Central-Hub/blob/a78959ee596e84973327795efb62d3ad99c45447/src/hooks/useProjectSearch.ts#L16-L39"]]},
+ nexus:{tag:"Club dashboard",title:"UU-MLC Nexus",desc:"A club dashboard whose overdue badge never cries wolf about tasks due today.",steps:["Tasks carry deadlines; the badge counts what is genuinely overdue.","Deadlines compare against local midnight, so a task due today still counts as on time.","Change any task and the badge refreshes immediately — no stale counts."],links:[["Repository ↗","https://github.com/MrUnknown2005/UU-MLC-Nexus"],["Deadline logic ↗","https://github.com/MrUnknown2005/UU-MLC-Nexus/blob/4bec5f6271122c9f5e91b04c6aeae332f3964227/src/hooks/useTodoBadges.js#L12-L38"]]},
+ bashai:{tag:"Rental search",title:"Bashai",desc:"Rental search that combines the filters that actually decide where you live.",steps:["Pick a city, set a maximum rent and a minimum number of bedrooms.","All three filters apply together in one search.","Leave a numeric filter unrestricted and it becomes null — instead of silently filtering everything out."],links:[["Repository ↗","https://github.com/MrUnknown2005/Bashai"],["Filter logic ↗","https://github.com/MrUnknown2005/Bashai/blob/9753ae6a42e15cf79bf41d57919b069a2ee330e2/search.js#L50-L66"]]}
+};
+const dlg=document.getElementById('project-dialog');
+function openProject(key){
+ const p=PROJECTS[key]; if(!p) return;
+ document.getElementById('dialog-tag').textContent=p.tag;
+ document.getElementById('dialog-title').textContent=p.title;
+ document.getElementById('dialog-desc').textContent=p.desc;
+ document.getElementById('dialog-steps').innerHTML=p.steps.map(s=>'<li>'+s+'</li>').join('');
+ document.getElementById('dialog-links').innerHTML=p.links.map(l=>'<a target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+'</a>').join('');
+ dlg.showModal();
+}
+document.querySelectorAll('[data-project]').forEach(el=>{
+ el.addEventListener('click',e=>{ if(e.target.closest('a')) return; openProject(el.dataset.project); });
+ el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openProject(el.dataset.project);} });
+});
+dlg.querySelector('.dialog-close').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('click',e=>{ const r=dlg.getBoundingClientRect();
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom) dlg.close(); });
+// Scroll reveal: JS arms it, so content is never hidden without JS.
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce && 'IntersectionObserver' in window){
+ document.documentElement.classList.add('js-reveal');
+ const targets=document.querySelectorAll('.hero .intro,.machine,.feature .wrap>* ,#work>* ,.strip p,.about>*');
+ targets.forEach((el,i)=>{ el.classList.add('reveal'); el.style.transitionDelay=(i%3)*70+'ms'; });
+ const io=new IntersectionObserver(es=>{ es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('is-visible'); io.unobserve(e.target);} }); },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+ targets.forEach(el=>io.observe(el));
+}
+</script>
 </body>
 </html>
