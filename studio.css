@@ -69,11 +69,12 @@ footer{min-height:92px;font-size:15px}
 }
 @media(max-width:760px){
   body{font-size:16px}
+  header{gap:8px}
   .hero,.views,.about{grid-template-columns:1fr}
   .hero{padding-top:34px}
   .about img{width:44%}
-  nav{gap:16px;font-size:15px}
-  .outline{padding:0 13px}
+  nav{gap:12px;font-size:15px}
+  .outline{padding:0 10px}
   .proof article{grid-template-columns:84px 1fr;padding:18px}
 }
 @media(max-width:380px){.outline{border:none;padding:0}nav{gap:12px}}
@@ -114,3 +115,44 @@ dialog#project-dialog ol{margin:16px 0 22px;padding-left:22px;display:grid;gap:1
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  .js-reveal .reveal{opacity:1;transform:none}
 }
+
+/* v3 Stage 1 — night-desk hero frame (same box model as v2 .machine) */
+.machine.desk .screen{background:#12141c;border-color:#12141c}
+.machine.desk .screen img{border-color:#2a3550}
+.machine.desk .base{background:#12141c;border-color:#12141c;border-top:none}
+.machine.desk figcaption{color:var(--ink)}
+
+/* v3 Stage 2 — clock/light: night is the default (also with JS off); dawn is toggled on :root by the clock script */
+:root{--wall:#12141c;--text:#f4efe2;--muted:#b9b3a6;--glow:#ff8a5c;--ring:#8fb4ff;--rule:#f4efe240;--btn-bg:#f4efe2;--btn-fg:#12141c;--btn-hover:#ff8a5c}
+:root[data-light="dawn"]{--wall:#f7ce9a;--text:#24211c;--muted:#5b4a36;--glow:#a3300c;--ring:#244ebb;--rule:#24211c40;--btn-bg:#24211c;--btn-fg:#fff4dc;--btn-hover:#a3300c}
+body{background:var(--wall);color:var(--text)}
+header{border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule)}
+.logo span,h1 span,.hero .tag,#work>.tag,.sunrise .tag,.sunrise h2 span{color:var(--glow)}
+.machine.desk figcaption{color:var(--muted);opacity:1}
+.feature,#about,.proof article{color:var(--ink)}
+.hero .button{background:var(--btn-bg);color:var(--btn-fg)}
+.hero .button.ghost{background:transparent;color:var(--text);border-color:var(--text)}
+.skip:focus{color:#24211c}
+header a:focus-visible,footer a:focus-visible,.hero a:focus-visible,.sunrise a:focus-visible,.skip:focus-visible{outline-color:var(--ring)}
+.clock-band{padding:clamp(14px,2.4vw,24px) 0}
+.clock-band p{display:flex;align-items:baseline;gap:12px}
+.clock-band p::after{content:"";flex:1;height:1px;background:var(--rule);align-self:center}
+.clock-time{font-size:clamp(22px,2.6vw,32px);font-weight:820;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums;color:var(--glow)}
+.clock-word{font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.sunrise{border-top:1px solid var(--rule);padding:clamp(40px,6vw,72px) 0}
+.sunrise h2{margin:10px 0 0}
+.sunrise-contact{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:18px;font-size:18px}
+.sunrise-contact a{text-decoration:underline;text-underline-offset:5px}
+/* Light flip is instant: colour + clock text change together, nothing moves. A colour transition would pass through a low-contrast midpoint (light text on a mid-tone wall), so no transition is used for the wall or the text. */
+@media(hover:hover){
+ .hero .button:hover{background:var(--btn-hover);color:var(--btn-fg)}
+ .hero .button.ghost:hover{background:var(--text);color:var(--wall)}
+}
+
+/* v3 Stage 3 — object anchors: desk objects beside the proof cards; decorative, never click targets. Shared link/button colour transitions are removed so the light flip is truly instant (no mid-flip low-contrast text). */
+.feature-head{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.feature-head .anchor{width:clamp(92px,12vw,132px);height:auto;flex:none}
+@media(max-width:760px){.feature-head .anchor{width:84px}}
+@media(max-width:388px){.feature-head{gap:12px}.feature-head .anchor{width:64px}.feature-head .tag{font-size:12px;letter-spacing:.05em}}
+.button,.outline,nav a,.links a,.proof article .see-how{transition:transform .18s var(--ease-out)}
